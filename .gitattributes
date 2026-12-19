@@ -1,0 +1,33 @@
+
+# Default text normalization
+* text=auto
+
+# Source code
+*.py text eol=lf
+
+# Configuration and documentation
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# Docker configuration
+Dockerfile* text eol=lf
+.dockerignore text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preserve exact runtime artifact bytes
+data/processed/f1_merged.csv -text
+models/final_model_config.json -text
+models/final_model_config_v2.json -text
+
+# Binary artifacts
+*.joblib binary
+*.pkl binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
