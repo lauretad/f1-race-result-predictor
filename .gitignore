@@ -1,11 +1,47 @@
+
+# Python virtual environments
 .venv/
+venv/
+
+# Python cache
 __pycache__/
-.pytest_cache/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Raw and processed datasets
 data/raw/*
 data/processed/*
+
+# Preserve directory structure
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Databases and logs
 *.db
+*.log
+
+# Operating system files
 .DS_Store
+Thumbs.db
+
+# Local modernization tooling
+.github/modernize/

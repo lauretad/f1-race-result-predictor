@@ -1,0 +1,60 @@
+
+{
+    "manifest_version": "1.0.0",
+    "artifact_version": "2.0.0",
+    "created_at": "2026-12-19",
+    "data_source": {
+        "name": "Jolpica F1 API",
+        "api_url": "https://api.jolpi.ca/ergast/f1",
+        "repository": "https://github.com/jolpica/jolpica-f1",
+        "redistribution_status": "unverified"
+    },
+    "dataset": {
+        "path": "data/processed/f1_merged.csv",
+        "format": "csv",
+        "sha256": "61ea50148d6dc9e6c34c53ace59baaf8f5f9fd79e25163ae82e554cd881ab2e8",
+        "records": 3964,
+        "columns": 21,
+        "start_season": 2018,
+        "end_season": 2026,
+        "seasons": 9,
+        "races": 196,
+        "drivers": 46,
+        "constructors": 18,
+        "circuits": 33,
+        "duplicate_records": 0,
+        "latest_race_date": "2026-12-06",
+        "primary_key": [
+            "season",
+            "round",
+            "driver_id"
+        ]
+    },
+    "models": [
+        {
+            "name": "Random Forest",
+            "version": "1.0.0",
+            "path": "models/final_random_forest_pipeline.joblib",
+            "sha256": "276359fc5ff0a4cb90e90ec21c5f75d6e714ab933fcb74549665b1103316d7f3",
+            "config_path": "models/final_model_config.json",
+            "config_sha256": "e31c08ed17c34ac568f5002f971ddad5a9fa51d97a094f9de911963975c50f69",
+            "feature_count": 6
+        },
+        {
+            "name": "Logistic Regression",
+            "version": "2.0.0",
+            "path": "models/final_logistic_regression_v2.joblib",
+            "sha256": "71eca16839c0419463291a40c28aff4607540b73abab93b77ebd2bf8e20a48f2",
+            "config_path": "models/final_model_config_v2.json",
+            "config_sha256": "12b87a2070f133749f6be9e02527f81d2d29e7f1c4f15c19727cc444693bc1ce",
+            "feature_count": 13
+        }
+    ],
+    "environment": {
+        "python": "3.11.9",
+        "scikit_learn": "1.9.1",
+        "pandas": "3.1.2",
+        "numpy": "2.4.6",
+        "joblib": "1.6.0"
+    }
+}
