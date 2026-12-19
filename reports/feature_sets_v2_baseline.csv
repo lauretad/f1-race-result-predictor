@@ -1,0 +1,7 @@
+strategy,wins,losses,ties,average_hit_improvement
+A - V1 Selected,14,26,75,-0.11304347826086956
+B - Relative Qualifying,9,19,87,-0.08695652173913043
+C - Driver Form,15,16,84,-0.017391304347826087
+D - Driver Constructor Circuit,14,15,86,-0.017391304347826087
+E - V2 Selected,12,5,98,0.06086956521739131
+F - V2 All Features,8,8,99,0.0

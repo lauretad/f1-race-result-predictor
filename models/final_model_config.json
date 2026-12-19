@@ -1,0 +1,30 @@
+{
+    "model_name": "Random Forest",
+    "features": [
+        "grid",
+        "best_qualifying_time",
+        "driver_avg_finish",
+        "driver_last_3_avg",
+        "driver_last_3_points_avg",
+        "driver_previous_points"
+    ],
+    "target": "top_3",
+    "decision_threshold": 0.5,
+    "training_records": 3964,
+    "training_seasons": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+    ],
+    "random_state": 42,
+    "n_estimators": 500,
+    "min_samples_split": 4,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced"
+}

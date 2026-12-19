@@ -1,0 +1,14 @@
+feature,total_values,matched_values,mismatched_values,missing_mismatches,numerical_mismatches,training_missing,inference_missing,max_absolute_error,parity_percentage
+grid,3964,3964,0,0,0,0,0,0.0,100.0
+qualifying_gap_to_fastest,3964,3964,0,0,0,93,93,0.0,100.0
+qualifying_gap_percentage,3964,3964,0,0,0,93,93,0.0,100.0
+qualifying_rank,3964,3964,0,0,0,93,93,0.0,100.0
+qualifying_missing,3964,3964,0,0,0,0,0,0.0,100.0
+driver_avg_finish,3964,3964,0,0,0,46,46,0.0,100.0
+driver_last_3_avg,3964,3964,0,0,0,46,46,0.0,100.0
+driver_last_5_avg,3964,3964,0,0,0,46,46,0.0,100.0
+driver_last_5_podium_rate,3964,3964,0,0,0,46,46,0.0,100.0
+driver_season_avg_finish,3964,3964,0,0,0,198,198,0.0,100.0
+driver_season_points,3964,3964,0,0,0,0,0,0.0,100.0
+constructor_last_5_avg,3964,3964,0,0,0,36,36,0.0,100.0
+driver_circuit_avg_finish,3964,3964,0,0,0,1144,1144,0.0,100.0

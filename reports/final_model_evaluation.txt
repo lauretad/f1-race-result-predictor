@@ -1,0 +1,22 @@
+FINAL MODEL EVALUATION - 2026
+
+Threshold: 0.7497
+Accuracy: 0.8814
+Precision: 0.5484
+Recall: 0.7391
+F1 Score: 0.6296
+ROC-AUC: 0.9373
+PR-AUC: 0.6810
+
+              precision    recall  f1-score   support
+
+           0       0.96      0.90      0.93       437
+           1       0.55      0.74      0.63        69
+
+    accuracy                           0.88       506
+   macro avg       0.75      0.82      0.78       506
+weighted avg       0.90      0.88      0.89       506
+
+Confusion Matrix:
+[[395  42]
+ [ 18  51]]

@@ -1,0 +1,27 @@
+F1 RACE RESULT PREDICTION
+LOGISTIC REGRESSION EVALUATION
+
+Training rows: 3458
+Testing rows: 506
+
+Baseline Accuracy: 0.8636
+Accuracy: 0.8300
+Precision: 0.4422
+Recall: 0.9420
+F1 Score: 0.6019
+ROC-AUC: 0.9373
+PR-AUC: 0.6810
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+           0       0.99      0.81      0.89       437
+           1       0.44      0.94      0.60        69
+
+    accuracy                           0.83       506
+   macro avg       0.72      0.88      0.75       506
+weighted avg       0.91      0.83      0.85       506
+
+CONFUSION MATRIX
+[[355  82]
+ [  4  65]]

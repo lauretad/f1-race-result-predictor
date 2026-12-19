@@ -1,0 +1,58 @@
+
+OVERALL PERFORMANCE
+================================================================================
+              strategy  feature_count  total_races  average_podium_hits  precision_at_3  exact_podium_match  at_least_2_correct  improvement_vs_baseline_pp
+Logistic Regression V2             13          115               2.0870          0.6957              0.2957              0.8000                      3.7681
+    Pairwise Ranker V2             13          115               2.0348          0.6783              0.2783              0.7652                      2.0290
+      Random Forest V2             13          115               2.0348          0.6783              0.2435              0.8000                      2.0290
+         Grid Baseline              1          115               1.9739          0.6580              0.2000              0.7826                      0.0000
+
+SEASONAL PERFORMANCE
+================================================================================
+ season               strategy  feature_count  total_races  average_podium_hits  precision_at_3  exact_podium_match  at_least_2_correct
+   2025       Random Forest V2             13           24               2.2917          0.7639              0.3333              0.9583
+   2025     Pairwise Ranker V2             13           24               2.2917          0.7639              0.4167              0.8750
+   2025 Logistic Regression V2             13           24               2.2500          0.7500              0.3750              0.8750
+   2025          Grid Baseline              1           24               2.2500          0.7500              0.3333              0.9167
+   2024 Logistic Regression V2             13           24               2.1667          0.7222              0.3750              0.8333
+   2024     Pairwise Ranker V2             13           24               2.1250          0.7083              0.3750              0.7917
+   2023 Logistic Regression V2             13           22               2.0909          0.6970              0.2273              0.8636
+   2024       Random Forest V2             13           24               2.0417          0.6806              0.2917              0.7917
+   2024          Grid Baseline              1           24               2.0000          0.6667              0.2083              0.8333
+   2023       Random Forest V2             13           22               2.0000          0.6667              0.1818              0.8182
+   2022 Logistic Regression V2             13           22               2.0000          0.6667              0.2273              0.7727
+   2022       Random Forest V2             13           22               1.9545          0.6515              0.1818              0.7727
+   2023     Pairwise Ranker V2             13           22               1.9545          0.6515              0.1818              0.7727
+   2026 Logistic Regression V2             13           23               1.9130          0.6377              0.2609              0.6522
+   2022     Pairwise Ranker V2             13           22               1.9091          0.6364              0.1818              0.7273
+   2022          Grid Baseline              1           22               1.9091          0.6364              0.0909              0.8182
+   2023          Grid Baseline              1           22               1.9091          0.6364              0.1818              0.7273
+   2026     Pairwise Ranker V2             13           23               1.8696          0.6232              0.2174              0.6522
+   2026       Random Forest V2             13           23               1.8696          0.6232              0.2174              0.6522
+   2026          Grid Baseline              1           23               1.7826          0.5942              0.1739              0.6087
+
+PERFORMANCE STABILITY
+================================================================================
+              strategy   mean    std    min    max
+Logistic Regression V2 0.6947 0.0443 0.6377 0.7500
+      Random Forest V2 0.6772 0.0529 0.6232 0.7639
+    Pairwise Ranker V2 0.6767 0.0586 0.6232 0.7639
+         Grid Baseline 0.6567 0.0582 0.5942 0.7500
+
+PAIRED COMPARISON
+================================================================================
+              strategy              reference  wins  losses  ties  average_hit_improvement
+Logistic Regression V2          Grid Baseline    24      11    80                   0.1130
+      Random Forest V2          Grid Baseline    12       5    98                   0.0609
+      Random Forest V2 Logistic Regression V2    12      18    85                  -0.0522
+    Pairwise Ranker V2          Grid Baseline    20      12    83                   0.0609
+    Pairwise Ranker V2 Logistic Regression V2     3       9   103                  -0.0522
+
+PODIUM HIT DISTRIBUTION
+================================================================================
+podium_hits             0   1   2   3
+strategy                             
+Grid Baseline           1  24  67  23
+Logistic Regression V2  1  22  58  34
+Pairwise Ranker V2      1  26  56  32
+Random Forest V2        1  22  64  28

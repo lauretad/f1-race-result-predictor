@@ -1,0 +1,4 @@
+                      model  features_count  accuracy  precision   recall       f1  roc_auc   pr_auc
+     Model A - All features              10  0.893528   0.608247 0.819444 0.698225 0.939155 0.766326
+        Model B - Grid only               1  0.874739   0.550000 0.916667 0.687500 0.935401 0.736588
+Model C - Selected features               6  0.891441   0.598039 0.847222 0.701149 0.939019 0.759193

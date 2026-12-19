@@ -1,0 +1,71 @@
+
+OVERALL PERFORMANCE
+================================================================================
+                      strategy  feature_count  total_races  average_podium_hits  precision_at_3  exact_podium_match  at_least_2_correct  improvement_vs_baseline_pp
+               E - V2 Selected             13          115               2.0348          0.6783              0.2435              0.8000                      2.0290
+           F - V2 All Features             20          115               1.9739          0.6580              0.2000              0.7826                      0.0000
+                 Grid Baseline              1          115               1.9739          0.6580              0.2000              0.7826                      0.0000
+               C - Driver Form              7          115               1.9565          0.6522              0.1739              0.7913                     -0.5797
+D - Driver Constructor Circuit             10          115               1.9565          0.6522              0.1826              0.7826                     -0.5797
+       B - Relative Qualifying              5          115               1.8870          0.6290              0.1739              0.7130                     -2.8986
+               A - V1 Selected              6          115               1.8609          0.6203              0.1565              0.7217                     -3.7681
+
+SEASONAL PERFORMANCE
+================================================================================
+ season                       strategy  feature_count  total_races  average_podium_hits  precision_at_3  exact_podium_match  at_least_2_correct
+   2025            F - V2 All Features             20           24               2.2917          0.7639              0.3333              0.9583
+   2025                E - V2 Selected             13           24               2.2917          0.7639              0.3333              0.9583
+   2025                C - Driver Form              7           24               2.2500          0.7500              0.3333              0.9167
+   2025                  Grid Baseline              1           24               2.2500          0.7500              0.3333              0.9167
+   2025                A - V1 Selected              6           24               2.2500          0.7500              0.3333              0.9167
+   2025 D - Driver Constructor Circuit             10           24               2.2083          0.7361              0.3333              0.8750
+   2024                E - V2 Selected             13           24               2.0417          0.6806              0.2917              0.7917
+   2024 D - Driver Constructor Circuit             10           24               2.0417          0.6806              0.2500              0.8333
+   2025        B - Relative Qualifying              5           24               2.0417          0.6806              0.1667              0.8750
+   2024                C - Driver Form              7           24               2.0417          0.6806              0.2917              0.7917
+   2024                  Grid Baseline              1           24               2.0000          0.6667              0.2083              0.8333
+   2024        B - Relative Qualifying              5           24               2.0000          0.6667              0.2500              0.7500
+   2023                E - V2 Selected             13           22               2.0000          0.6667              0.1818              0.8182
+   2022            F - V2 All Features             20           22               1.9545          0.6515              0.1818              0.7727
+   2022                E - V2 Selected             13           22               1.9545          0.6515              0.1818              0.7727
+   2026                C - Driver Form              7           23               1.9130          0.6377              0.1739              0.7391
+   2026 D - Driver Constructor Circuit             10           23               1.9130          0.6377              0.1739              0.7391
+   2023                  Grid Baseline              1           22               1.9091          0.6364              0.1818              0.7273
+   2022 D - Driver Constructor Circuit             10           22               1.9091          0.6364              0.1364              0.7727
+   2022                  Grid Baseline              1           22               1.9091          0.6364              0.0909              0.8182
+   2024            F - V2 All Features             20           24               1.8750          0.6250              0.1250              0.7917
+   2026            F - V2 All Features             20           23               1.8696          0.6232              0.2174              0.6522
+   2026                E - V2 Selected             13           23               1.8696          0.6232              0.2174              0.6522
+   2026                A - V1 Selected              6           23               1.8696          0.6232              0.1304              0.7391
+   2023            F - V2 All Features             20           22               1.8636          0.6212              0.1364              0.7273
+   2022        B - Relative Qualifying              5           22               1.8636          0.6212              0.1364              0.7273
+   2023                A - V1 Selected              6           22               1.8182          0.6061              0.0455              0.7727
+   2023                C - Driver Form              7           22               1.8182          0.6061              0.0455              0.7727
+   2024                A - V1 Selected              6           24               1.7917          0.5972              0.1667              0.6667
+   2026                  Grid Baseline              1           23               1.7826          0.5942              0.1739              0.6087
+   2023        B - Relative Qualifying              5           22               1.7727          0.5909              0.1364              0.6364
+   2026        B - Relative Qualifying              5           23               1.7391          0.5797              0.1739              0.5652
+   2022                C - Driver Form              7           22               1.7273          0.5758              0.0000              0.7273
+   2023 D - Driver Constructor Circuit             10           22               1.6818          0.5606              0.0000              0.6818
+   2022                A - V1 Selected              6           22               1.5455          0.5152              0.0909              0.5000
+
+PERFORMANCE STABILITY
+================================================================================
+                      strategy   mean    std    min    max
+               E - V2 Selected 0.6772 0.0529 0.6232 0.7639
+           F - V2 All Features 0.6570 0.0610 0.6212 0.7639
+                 Grid Baseline 0.6567 0.0582 0.5942 0.7500
+D - Driver Constructor Circuit 0.6503 0.0646 0.5606 0.7361
+               C - Driver Form 0.6500 0.0681 0.5758 0.7500
+       B - Relative Qualifying 0.6278 0.0448 0.5797 0.6806
+               A - V1 Selected 0.6183 0.0846 0.5152 0.7500
+
+PAIRED BASELINE COMPARISON
+================================================================================
+                      strategy  wins  losses  ties  average_hit_improvement
+               A - V1 Selected    14      26    75                  -0.1130
+       B - Relative Qualifying     9      19    87                  -0.0870
+               C - Driver Form    15      16    84                  -0.0174
+D - Driver Constructor Circuit    14      15    86                  -0.0174
+               E - V2 Selected    12       5    98                   0.0609
+           F - V2 All Features     8       8    99                   0.0000

@@ -1,0 +1,6 @@
+strategy,reference,wins,losses,ties,average_hit_improvement
+Logistic Regression V2,Grid Baseline,24,11,80,0.11304347826086956
+Random Forest V2,Grid Baseline,12,5,98,0.06086956521739131
+Random Forest V2,Logistic Regression V2,12,18,85,-0.05217391304347826
+Pairwise Ranker V2,Grid Baseline,20,12,83,0.06086956521739131
+Pairwise Ranker V2,Logistic Regression V2,3,9,103,-0.05217391304347826

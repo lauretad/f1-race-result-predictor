@@ -1,0 +1,74 @@
+
+OVERALL PERFORMANCE
+================================================================================
+               strategy  feature_count  total_races  average_podium_hits  precision_at_3  exact_podium_match  at_least_2_correct  improvement_vs_baseline_pp
+ Logistic Regression V2             13          115               2.0870          0.6957              0.2957              0.8000                      3.7681
+       Random Forest V2             13          115               2.0348          0.6783              0.2435              0.8000                      2.0290
+         Extra Trees V2             13          115               2.0261          0.6754              0.2435              0.8000                      1.7391
+          Grid Baseline              1          115               1.9739          0.6580              0.2000              0.7826                      0.0000
+HistGradientBoosting V2             13          115               1.9478          0.6493              0.2174              0.7391                     -0.8696
+   Gradient Boosting V2             13          115               1.9391          0.6464              0.2087              0.7391                     -1.1594
+
+SEASONAL PERFORMANCE
+================================================================================
+ season                strategy  feature_count  total_races  average_podium_hits  precision_at_3  exact_podium_match  at_least_2_correct
+   2025        Random Forest V2             13           24               2.2917          0.7639              0.3333              0.9583
+   2025          Extra Trees V2             13           24               2.2917          0.7639              0.3333              0.9583
+   2025    Gradient Boosting V2             13           24               2.2500          0.7500              0.3750              0.8750
+   2025           Grid Baseline              1           24               2.2500          0.7500              0.3333              0.9167
+   2025  Logistic Regression V2             13           24               2.2500          0.7500              0.3750              0.8750
+   2024  Logistic Regression V2             13           24               2.1667          0.7222              0.3750              0.8333
+   2025 HistGradientBoosting V2             13           24               2.1250          0.7083              0.2917              0.8333
+   2023  Logistic Regression V2             13           22               2.0909          0.6970              0.2273              0.8636
+   2023          Extra Trees V2             13           22               2.0455          0.6818              0.1818              0.8636
+   2024 HistGradientBoosting V2             13           24               2.0417          0.6806              0.2917              0.7917
+   2024          Extra Trees V2             13           24               2.0417          0.6806              0.3333              0.7500
+   2024        Random Forest V2             13           24               2.0417          0.6806              0.2917              0.7917
+   2022  Logistic Regression V2             13           22               2.0000          0.6667              0.2273              0.7727
+   2023        Random Forest V2             13           22               2.0000          0.6667              0.1818              0.8182
+   2024           Grid Baseline              1           24               2.0000          0.6667              0.2083              0.8333
+   2024    Gradient Boosting V2             13           24               1.9583          0.6528              0.2917              0.7083
+   2022        Random Forest V2             13           22               1.9545          0.6515              0.1818              0.7727
+   2026  Logistic Regression V2             13           23               1.9130          0.6377              0.2609              0.6522
+   2026 HistGradientBoosting V2             13           23               1.9130          0.6377              0.2174              0.6957
+   2022           Grid Baseline              1           22               1.9091          0.6364              0.0909              0.8182
+   2023           Grid Baseline              1           22               1.9091          0.6364              0.1818              0.7273
+   2022          Extra Trees V2             13           22               1.9091          0.6364              0.1364              0.7727
+   2026        Random Forest V2             13           23               1.8696          0.6232              0.2174              0.6522
+   2026    Gradient Boosting V2             13           23               1.8696          0.6232              0.2174              0.6522
+   2023    Gradient Boosting V2             13           22               1.8636          0.6212              0.0909              0.7727
+   2026          Extra Trees V2             13           23               1.8261          0.6087              0.2174              0.6522
+   2022 HistGradientBoosting V2             13           22               1.8182          0.6061              0.1364              0.6818
+   2023 HistGradientBoosting V2             13           22               1.8182          0.6061              0.1364              0.6818
+   2026           Grid Baseline              1           23               1.7826          0.5942              0.1739              0.6087
+   2022    Gradient Boosting V2             13           22               1.7273          0.5758              0.0455              0.6818
+
+PERFORMANCE STABILITY
+================================================================================
+               strategy   mean    std    min    max
+ Logistic Regression V2 0.6947 0.0443 0.6377 0.7500
+       Random Forest V2 0.6772 0.0529 0.6232 0.7639
+         Extra Trees V2 0.6743 0.0589 0.6087 0.7639
+          Grid Baseline 0.6567 0.0582 0.5942 0.7500
+HistGradientBoosting V2 0.6477 0.0456 0.6061 0.7083
+   Gradient Boosting V2 0.6446 0.0650 0.5758 0.7500
+
+PAIRED BASELINE COMPARISON
+================================================================================
+               strategy  wins  losses  ties  average_hit_improvement
+ Logistic Regression V2    24      11    80                   0.1130
+       Random Forest V2    12       5    98                   0.0609
+         Extra Trees V2    16      10    89                   0.0522
+HistGradientBoosting V2    12      15    88                  -0.0261
+   Gradient Boosting V2    11      15    89                  -0.0348
+
+PODIUM HIT DISTRIBUTION
+================================================================================
+podium_hits              0   1   2   3
+strategy                              
+Extra Trees V2           2  21  64  28
+Gradient Boosting V2     1  29  61  24
+Grid Baseline            1  24  67  23
+HistGradientBoosting V2  1  29  60  25
+Logistic Regression V2   1  22  58  34
+Random Forest V2         1  22  64  28

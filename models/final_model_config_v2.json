@@ -1,0 +1,78 @@
+{
+    "model_version": "2.0.0",
+    "model_name": "Logistic Regression",
+    "model_file": "final_logistic_regression_v2.joblib",
+    "features": [
+        "grid",
+        "qualifying_gap_to_fastest",
+        "qualifying_gap_percentage",
+        "qualifying_rank",
+        "qualifying_missing",
+        "driver_avg_finish",
+        "driver_last_3_avg",
+        "driver_last_5_avg",
+        "driver_last_5_podium_rate",
+        "driver_season_avg_finish",
+        "driver_season_points",
+        "constructor_last_5_avg",
+        "driver_circuit_avg_finish"
+    ],
+    "feature_count": 13,
+    "target": "top_3",
+    "prediction_strategy": "top_3_ranking",
+    "prediction_horizon": "After qualifying and before race",
+    "score_type": "uncalibrated_class_probability",
+    "decision_threshold": null,
+    "training_records": 3964,
+    "training_seasons": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+    ],
+    "training_races": 196,
+    "training_data": "data/processed/f1_features_v2.csv",
+    "random_state": 42,
+    "historical_evaluation": {
+        "method": "Expanding-window walk-forward",
+        "test_seasons": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+        ],
+        "test_races": 115,
+        "precision_at_3": 0.6956521739130435,
+        "average_podium_hits": 2.0869565217391304,
+        "exact_podium_match": 0.2956521739130435,
+        "baseline_precision_at_3": 0.6579710144927536,
+        "improvement_vs_baseline_pp": 3.768115942028986,
+        "permutation_p_value": 0.041848,
+        "sign_test_p_value": 0.04096,
+        "confidence_interval_95_pp": [
+            0.57971,
+            6.956522
+        ],
+        "evaluation_type": "Exploratory retrospective evaluation"
+    },
+    "limitations": [
+        "Feature and model selection used previously evaluated seasons.",
+        "Historical evaluation is not an independent final holdout.",
+        "Statistical tests assume independent race-level observations.",
+        "Reported p-values are unadjusted for multiple comparisons.",
+        "Class probabilities are not calibrated.",
+        "Podium candidates are not exact finishing-position predictions."
+    ],
+    "library_versions": {
+        "scikit_learn": "1.9.1",
+        "pandas": "3.1.2",
+        "numpy": "2.4.6",
+        "joblib": "1.6.0"
+    }
+}

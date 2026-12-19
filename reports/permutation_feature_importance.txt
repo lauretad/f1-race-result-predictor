@@ -1,0 +1,16 @@
+PERMUTATION FEATURE IMPORTANCE
+==================================================
+
+Baseline Validation F1: 0.6982
+
+                 feature  importance_mean  importance_std
+                    grid         0.322482        0.028992
+    best_qualifying_time         0.001023        0.008587
+                   round         0.000870        0.009846
+                  season         0.000000        0.000000
+            grid_is_zero         0.000000        0.000000
+       driver_last_3_avg        -0.005545        0.012540
+  driver_previous_points        -0.007415        0.007004
+       driver_avg_finish        -0.011451        0.021462
+driver_last_3_points_avg        -0.016719        0.013945
+  constructor_avg_finish        -0.035343        0.022339

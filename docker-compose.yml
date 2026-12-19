@@ -1,0 +1,44 @@
+
+name: f1-race-result-predictor
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+
+    image: f1-predictor-backend:2.0.0
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    restart: unless-stopped
+
+    networks:
+      - f1-network
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    image: f1-predictor-frontend:2.0.0
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      API_URL: http://api:8000
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    networks:
+      - f1-network
+
+networks:
+  f1-network:
+    driver: bridge

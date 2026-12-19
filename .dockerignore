@@ -1,0 +1,39 @@
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.pytest_cache/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Development artifacts
+reports/
+data/raw/
+*.ipynb
+.ipynb_checkpoints/
+
+# Unnecessary processed datasets
+data/processed/*
+!data/processed/f1_merged.csv
+
+# Operating system files
+.DS_Store
+Thumbs.db
+*.log
+*.db

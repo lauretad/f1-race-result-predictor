@@ -1,0 +1,26 @@
+FINAL RANDOM FOREST EVALUATION - 2026
+==================================================
+
+THRESHOLD: 0.5000
+accuracy: 0.8953
+precision: 0.5833
+recall: 0.8116
+f1: 0.6788
+roc_auc: 0.9372
+pr_auc: 0.6575
+
+Confusion Matrix:
+[[397  40]
+ [ 13  56]]
+
+THRESHOLD: 0.6192
+accuracy: 0.8992
+precision: 0.6098
+recall: 0.7246
+f1: 0.6623
+roc_auc: 0.9372
+pr_auc: 0.6575
+
+Confusion Matrix:
+[[405  32]
+ [ 19  50]]

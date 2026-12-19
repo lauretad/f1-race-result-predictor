@@ -1,0 +1,29 @@
+WALK-FORWARD VALIDATION RESULTS
+======================================================================
+
+RESULTS BY SEASON
+
+ test_season  training_records  test_records                             model  threshold  accuracy  precision   recall       f1  roc_auc   pr_auc
+        2022              1620           440 Logistic Regression - 10 features        0.5  0.856818   0.512397 0.939394 0.663102 0.939353 0.654088
+        2022              1620           440       Random Forest - 10 features        0.5  0.888636   0.602410 0.757576 0.671141 0.935262 0.642180
+        2022              1620           440        Random Forest - 6 features        0.5  0.859091   0.523810 0.666667 0.586667 0.913831 0.583593
+        2023              2060           440 Logistic Regression - 10 features        0.5  0.822727   0.447368 0.772727 0.566667 0.912332 0.687107
+        2023              2060           440       Random Forest - 10 features        0.5  0.834091   0.463918 0.681818 0.552147 0.892684 0.540399
+        2023              2060           440        Random Forest - 6 features        0.5  0.877273   0.566667 0.772727 0.653846 0.918935 0.642870
+        2024              2500           479 Logistic Regression - 10 features        0.5  0.814196   0.443709 0.930556 0.600897 0.926802 0.635941
+        2024              2500           479       Random Forest - 10 features        0.5  0.866388   0.536364 0.819444 0.648352 0.926188 0.644601
+        2024              2500           479        Random Forest - 6 features        0.5  0.866388   0.537037 0.805556 0.644444 0.925573 0.624691
+        2025              2979           479 Logistic Regression - 10 features        0.5  0.832985   0.471429 0.916667 0.622642 0.934582 0.720857
+        2025              2979           479       Random Forest - 10 features        0.5  0.893528   0.608247 0.819444 0.698225 0.939155 0.766326
+        2025              2979           479        Random Forest - 6 features        0.5  0.891441   0.598039 0.847222 0.701149 0.939019 0.759193
+        2026              3458           506 Logistic Regression - 10 features        0.5  0.830040   0.442177 0.942029 0.601852 0.937320 0.681031
+        2026              3458           506       Random Forest - 10 features        0.5  0.895257   0.583333 0.811594 0.678788 0.937187 0.657546
+        2026              3458           506        Random Forest - 6 features        0.5  0.883399   0.549020 0.811594 0.654971 0.938149 0.647148
+
+AVERAGE PERFORMANCE BY MODEL
+
+                                   accuracy  precision    recall        f1   roc_auc    pr_auc
+model                                                                                         
+Random Forest - 10 features        0.875580   0.558854  0.777975  0.649731  0.926095  0.650210
+Random Forest - 6 features         0.875518   0.554914  0.780753  0.648215  0.927101  0.651499
+Logistic Regression - 10 features  0.831353   0.463416  0.900274  0.611032  0.930078  0.675805

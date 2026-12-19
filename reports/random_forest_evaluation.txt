@@ -1,0 +1,40 @@
+RANDOM FOREST - SEASON 2026 EVALUATION
+==================================================
+
+Training records: 3458
+Testing records: 506
+
+METRICS
+Accuracy: 0.8953
+Precision: 0.5833
+Recall: 0.8116
+F1 Score: 0.6788
+ROC-AUC: 0.9372
+PR-AUC: 0.6575
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+           0       0.97      0.91      0.94       437
+           1       0.58      0.81      0.68        69
+
+    accuracy                           0.90       506
+   macro avg       0.78      0.86      0.81       506
+weighted avg       0.92      0.90      0.90       506
+
+CONFUSION MATRIX
+[[397  40]
+ [ 13  56]]
+
+FEATURE IMPORTANCE
+                 feature  importance
+                    grid    0.311979
+  constructor_avg_finish    0.176888
+driver_last_3_points_avg    0.148471
+       driver_avg_finish    0.110333
+       driver_last_3_avg    0.089031
+  driver_previous_points    0.060120
+    best_qualifying_time    0.046561
+                   round    0.033218
+                  season    0.018430
+            grid_is_zero    0.004970

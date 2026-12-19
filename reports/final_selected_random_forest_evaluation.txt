@@ -1,0 +1,52 @@
+FINAL SELECTED RANDOM FOREST EVALUATION
+============================================================
+Training records: 3458
+Test records: 506
+Threshold selected on 2025: 0.6313
+
+THRESHOLD: 0.5000
+Accuracy: 0.8834
+Precision: 0.5490
+Recall: 0.8116
+F1 Score: 0.6550
+ROC-AUC: 0.9381
+PR-AUC: 0.6471
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+           0       0.97      0.89      0.93       437
+           1       0.55      0.81      0.65        69
+
+    accuracy                           0.88       506
+   macro avg       0.76      0.85      0.79       506
+weighted avg       0.91      0.88      0.89       506
+
+
+CONFUSION MATRIX
+[[391  46]
+ [ 13  56]]
+
+
+THRESHOLD: 0.6313
+Accuracy: 0.9012
+Precision: 0.6173
+Recall: 0.7246
+F1 Score: 0.6667
+ROC-AUC: 0.9381
+PR-AUC: 0.6471
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+           0       0.96      0.93      0.94       437
+           1       0.62      0.72      0.67        69
+
+    accuracy                           0.90       506
+   macro avg       0.79      0.83      0.80       506
+weighted avg       0.91      0.90      0.90       506
+
+
+CONFUSION MATRIX
+[[406  31]
+ [ 19  50]]

@@ -1,0 +1,8 @@
+FINAL MODEL STATISTICAL VALIDATION
+================================================================================
+                 model          reference  total_races  model_total_hits  reference_total_hits  additional_correct_drivers  average_hit_improvement  precision_improvement_pp  ci_95_lower_pp  ci_95_upper_pp  permutation_p_value  sign_test_p_value  wins  losses  ties  permutation_p_below_0_05
+Logistic Regression V2      Grid Baseline          115               240                   227                          13                 0.113043                  3.768116        0.579710        6.956522             0.041848           0.040960    24      11    80                      True
+Logistic Regression V2   Random Forest V2          115               240                   234                           6                 0.052174                  1.739130       -1.449275        4.927536             0.358132           0.361595    18      12    85                     False
+Logistic Regression V2 Pairwise Ranker V2          115               240                   234                           6                 0.052174                  1.739130       -0.289855        3.768116             0.148143           0.145996     9       3   103                     False
+
+Note: These results are exploratory. Models and features were selected using previously evaluated seasons. Race-level dependence and model selection may affect statistical inference. P-values are unadjusted for multiple comparisons.

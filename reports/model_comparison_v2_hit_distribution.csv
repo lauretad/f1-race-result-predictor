@@ -1,0 +1,7 @@
+strategy,0,1,2,3
+Extra Trees V2,2,21,64,28
+Gradient Boosting V2,1,29,61,24
+Grid Baseline,1,24,67,23
+HistGradientBoosting V2,1,29,60,25
+Logistic Regression V2,1,22,58,34
+Random Forest V2,1,22,64,28

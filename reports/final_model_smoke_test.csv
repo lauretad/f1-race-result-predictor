@@ -1,0 +1,507 @@
+race,driver,grid,top_3_probability,predicted_top_3
+Singapore Grand Prix,Max Verstappen,1,0.9932888888888889,1
+United States Grand Prix,Andrea Kimi Antonelli,1,0.9894738095238096,1
+Las Vegas Grand Prix,Max Verstappen,1,0.9892789915966389,1
+Chinese Grand Prix,Andrea Kimi Antonelli,1,0.9889380230880231,1
+United States Grand Prix,Max Verstappen,2,0.9878554112554113,1
+Miami Grand Prix,Andrea Kimi Antonelli,1,0.9817729936729936,1
+Dutch Grand Prix,Lando Norris,1,0.9812190476190477,1
+Bahrain Grand Prix in Malaysia,Max Verstappen,1,0.9795406345146755,1
+Qatar Grand Prix,Andrea Kimi Antonelli,2,0.9759165223665224,1
+Bahrain Grand Prix in Malaysia,Andrea Kimi Antonelli,3,0.9754466810966813,1
+Hungarian Grand Prix,Lando Norris,1,0.9750622710622707,1
+Singapore Grand Prix,Andrea Kimi Antonelli,4,0.9743904761904763,1
+Abu Dhabi Grand Prix,Andrea Kimi Antonelli,2,0.9743277777777778,1
+Japanese Grand Prix,Andrea Kimi Antonelli,1,0.9719031746031745,1
+Mexico City Grand Prix,Andrea Kimi Antonelli,4,0.9707340548340552,1
+Mexico City Grand Prix,Lewis Hamilton,1,0.9680116883116885,1
+Spanish Grand Prix,Lando Norris,1,0.9679967532467534,1
+Las Vegas Grand Prix,Lando Norris,3,0.9638594516594516,1
+Spanish Grand Prix,Andrea Kimi Antonelli,2,0.9633465867465868,1
+Italian Grand Prix,George Russell,2,0.9626158730158731,1
+Monaco Grand Prix,Andrea Kimi Antonelli,1,0.9607046897546904,1
+Dutch Grand Prix,George Russell,2,0.9606776334776339,1
+Brazilian Grand Prix,Lando Norris,1,0.9595737373737376,1
+Mexico City Grand Prix,Max Verstappen,5,0.9573300144300145,1
+Singapore Grand Prix,Charles Leclerc,2,0.9570213695661065,1
+Austrian Grand Prix,George Russell,1,0.9555794871794875,1
+Australian Grand Prix,Andrea Kimi Antonelli,2,0.9536827838827842,1
+Barcelona Grand Prix,George Russell,1,0.9528959595959599,1
+Belgian Grand Prix,Andrea Kimi Antonelli,1,0.9491624819624821,1
+Qatar Grand Prix,Oscar Piastri,4,0.9475952880452881,1
+Spanish Grand Prix,Max Verstappen,3,0.9475129925629926,1
+Chinese Grand Prix,George Russell,2,0.9473347117794487,1
+Barcelona Grand Prix,Lewis Hamilton,2,0.9465633477633482,1
+Hungarian Grand Prix,Max Verstappen,4,0.9428791042291041,1
+Japanese Grand Prix,Oscar Piastri,3,0.9414579365079369,1
+Miami Grand Prix,Lando Norris,4,0.9410812326562328,1
+Australian Grand Prix,George Russell,1,0.9400919469419471,1
+British Grand Prix,Lewis Hamilton,3,0.9356595016095016,1
+Abu Dhabi Grand Prix,Oscar Piastri,5,0.9352229215229217,1
+Dutch Grand Prix,Andrea Kimi Antonelli,3,0.9278288175876415,1
+Australian Grand Prix,Charles Leclerc,4,0.9272929070929071,1
+Azerbaijan Grand Prix,George Russell,1,0.9271866300366305,1
+British Grand Prix,George Russell,4,0.9221195804195804,1
+Belgian Grand Prix,Max Verstappen,2,0.9202481518481523,1
+Italian Grand Prix,Max Verstappen,5,0.9193296536796542,1
+Abu Dhabi Grand Prix,Max Verstappen,4,0.9190549117549124,1
+Canadian Grand Prix,Andrea Kimi Antonelli,2,0.9176982683982688,1
+Qatar Grand Prix,George Russell,1,0.9174579365079366,1
+Austrian Grand Prix,Andrea Kimi Antonelli,4,0.916133189033189,1
+Japanese Grand Prix,Charles Leclerc,4,0.9135519619269622,1
+Bahrain Grand Prix in Malaysia,Lewis Hamilton,2,0.905833982683983,1
+Barcelona Grand Prix,Lando Norris,4,0.9040830225330229,1
+United States Grand Prix,Charles Leclerc,4,0.901577633477634,1
+British Grand Prix,Charles Leclerc,2,0.8988539258127498,1
+Monaco Grand Prix,Lewis Hamilton,3,0.8955196581196585,1
+Belgian Grand Prix,Charles Leclerc,4,0.8939898046398048,1
+Monaco Grand Prix,Isack Hadjar,5,0.885313447663448,1
+Brazilian Grand Prix,Max Verstappen,21,0.8842437007437014,1
+Chinese Grand Prix,Lewis Hamilton,3,0.8837611610611615,1
+Austrian Grand Prix,Max Verstappen,5,0.879962370962371,1
+Hungarian Grand Prix,Andrea Kimi Antonelli,7,0.8600706127206131,1
+Azerbaijan Grand Prix,Isack Hadjar,4,0.8539380573532755,1
+Italian Grand Prix,Andrea Kimi Antonelli,19,0.846309118659119,1
+Canadian Grand Prix,Max Verstappen,6,0.8265648823398823,1
+Las Vegas Grand Prix,Oscar Piastri,17,0.8166727328227331,1
+Canadian Grand Prix,Lewis Hamilton,5,0.8086769281372229,1
+Miami Grand Prix,Oscar Piastri,7,0.798468648018648,1
+Azerbaijan Grand Prix,Max Verstappen,8,0.7878643051393063,1
+Brazilian Grand Prix,Isack Hadjar,5,0.7841815795315803,1
+Brazilian Grand Prix,Andrea Kimi Antonelli,2,0.7608927849927853,1
+Monaco Grand Prix,Max Verstappen,2,0.746745171495172,1
+Barcelona Grand Prix,Andrea Kimi Antonelli,3,0.7137833610833609,1
+British Grand Prix,Andrea Kimi Antonelli,1,0.6910801587301586,1
+Hungarian Grand Prix,Charles Leclerc,2,0.6623545510045513,1
+Qatar Grand Prix,Max Verstappen,6,0.6423256687756693,1
+Las Vegas Grand Prix,George Russell,2,0.6332698412698418,1
+Miami Grand Prix,Charles Leclerc,3,0.6309269536019537,1
+Hungarian Grand Prix,Oscar Piastri,3,0.6092223221223223,1
+Qatar Grand Prix,Lando Norris,3,0.6066536408036409,1
+Canadian Grand Prix,George Russell,1,0.603882236476973,1
+Italian Grand Prix,Charles Leclerc,3,0.6004986283324518,1
+Austrian Grand Prix,Charles Leclerc,2,0.5838347319347321,1
+Chinese Grand Prix,Charles Leclerc,4,0.5802213564213563,1
+Canadian Grand Prix,Lando Norris,3,0.5761922854922858,1
+Mexico City Grand Prix,George Russell,2,0.574746681096681,1
+Singapore Grand Prix,Lewis Hamilton,3,0.5704699911199911,1
+Japanese Grand Prix,George Russell,2,0.5675538239538239,1
+Azerbaijan Grand Prix,Charles Leclerc,2,0.5592862914862916,1
+Abu Dhabi Grand Prix,George Russell,3,0.5524174603174605,1
+Barcelona Grand Prix,Max Verstappen,5,0.5519369741369742,1
+Azerbaijan Grand Prix,Oscar Piastri,3,0.5517901487401489,1
+Australian Grand Prix,Max Verstappen,20,0.543450505050505,1
+Mexico City Grand Prix,Charles Leclerc,3,0.5261376956376956,1
+Belgian Grand Prix,George Russell,3,0.5234798701298704,1
+United States Grand Prix,Isack Hadjar,3,0.5206821909974088,1
+Dutch Grand Prix,Oscar Piastri,4,0.5184979797979796,1
+Azerbaijan Grand Prix,Andrea Kimi Antonelli,16,0.5132212176712179,1
+Italian Grand Prix,Lewis Hamilton,4,0.5047577256077257,1
+Bahrain Grand Prix in Malaysia,Charles Leclerc,4,0.5010317959817961,1
+Austrian Grand Prix,Lewis Hamilton,3,0.4970361047449283,0
+Miami Grand Prix,Max Verstappen,2,0.4965283105783107,0
+Dutch Grand Prix,Max Verstappen,7,0.49113229270729275,0
+Australian Grand Prix,Isack Hadjar,3,0.4764235930735933,0
+Monaco Grand Prix,Charles Leclerc,4,0.4586993284493285,0
+Japanese Grand Prix,Lando Norris,5,0.4386301365301367,0
+Spanish Grand Prix,Lewis Hamilton,4,0.4322732378732379,0
+Miami Grand Prix,George Russell,5,0.417664820473644,0
+Canadian Grand Prix,Oscar Piastri,4,0.41442857142857153,0
+United States Grand Prix,Lewis Hamilton,5,0.40255899884429297,0
+Abu Dhabi Grand Prix,Isack Hadjar,1,0.4012614357864357,0
+Chinese Grand Prix,Max Verstappen,8,0.3800563991563992,0
+British Grand Prix,Max Verstappen,7,0.378849111999112,0
+Monaco Grand Prix,Oscar Piastri,7,0.37813323065823073,0
+Austrian Grand Prix,Lando Norris,6,0.37334110334110343,0
+Hungarian Grand Prix,Lewis Hamilton,5,0.3653110667110667,0
+Azerbaijan Grand Prix,Lando Norris,5,0.3468482461982462,0
+Brazilian Grand Prix,Lewis Hamilton,20,0.3243387945387947,0
+Bahrain Grand Prix in Malaysia,Lando Norris,5,0.3223474492827434,0
+Qatar Grand Prix,Isack Hadjar,5,0.3088246392496392,0
+Australian Grand Prix,Oscar Piastri,5,0.2947715751568692,0
+Dutch Grand Prix,Charles Leclerc,6,0.2935921134421134,0
+Japanese Grand Prix,Max Verstappen,11,0.28632494172494166,0
+Brazilian Grand Prix,Liam Lawson,3,0.2852485847485848,0
+Brazilian Grand Prix,Charles Leclerc,14,0.28334126984126984,0
+Las Vegas Grand Prix,Isack Hadjar,4,0.2760170616822791,0
+Italian Grand Prix,Pierre Gasly,1,0.2686735930735931,0
+Belgian Grand Prix,Isack Hadjar,21,0.26849141414141403,0
+Spanish Grand Prix,Oscar Piastri,7,0.26316344766344757,0
+Abu Dhabi Grand Prix,Lando Norris,7,0.26039754689754685,0
+Belgian Grand Prix,Lewis Hamilton,5,0.253929797979798,0
+Italian Grand Prix,Lando Norris,8,0.25144603174603175,0
+Dutch Grand Prix,Lewis Hamilton,5,0.24923211233211234,0
+Bahrain Grand Prix in Malaysia,Oscar Piastri,6,0.24161493506493512,0
+United States Grand Prix,Lando Norris,8,0.23536666666666656,0
+Italian Grand Prix,Oscar Piastri,6,0.23476706349206347,0
+Las Vegas Grand Prix,Andrea Kimi Antonelli,6,0.2303904761904762,0
+Chinese Grand Prix,Oscar Piastri,5,0.22331909430438826,0
+Azerbaijan Grand Prix,Lewis Hamilton,6,0.21707532467532467,0
+Barcelona Grand Prix,Isack Hadjar,6,0.21690382395382382,0
+Hungarian Grand Prix,George Russell,6,0.21082919857919843,0
+British Grand Prix,Isack Hadjar,5,0.20423066378066373,0
+Spanish Grand Prix,Charles Leclerc,5,0.19977624042624037,0
+Barcelona Grand Prix,Oscar Piastri,7,0.19096921966921956,0
+Spanish Grand Prix,George Russell,6,0.18850233655233656,0
+Mexico City Grand Prix,Liam Lawson,22,0.18789888167388163,0
+Monaco Grand Prix,George Russell,6,0.187853896103896,0
+Brazilian Grand Prix,Nico Hülkenberg,4,0.1842562049062048,0
+Abu Dhabi Grand Prix,Lewis Hamilton,6,0.18033061938061937,0
+Bahrain Grand Prix in Malaysia,George Russell,7,0.18017532467532463,0
+Singapore Grand Prix,Lando Norris,5,0.17515937950937951,0
+Miami Grand Prix,Lewis Hamilton,6,0.17247207792207783,0
+Canadian Grand Prix,Charles Leclerc,8,0.17007936507936502,0
+Australian Grand Prix,Liam Lawson,8,0.16905851370851369,0
+Singapore Grand Prix,Oscar Piastri,6,0.16851176046176045,0
+Austrian Grand Prix,Oscar Piastri,7,0.16303167388167383,0
+Brazilian Grand Prix,Oscar Piastri,10,0.15569992784992784,0
+Monaco Grand Prix,Lando Norris,8,0.15018246753246753,0
+Chinese Grand Prix,Lando Norris,6,0.14844956709956705,0
+Las Vegas Grand Prix,Lewis Hamilton,11,0.14821773226773224,0
+Brazilian Grand Prix,George Russell,7,0.1473395382395382,0
+Australian Grand Prix,Lando Norris,6,0.14612842712842714,0
+Chinese Grand Prix,Arvid Lindblad,15,0.14453735153735153,0
+Chinese Grand Prix,Carlos Sainz,17,0.1444897324897324,0
+United States Grand Prix,George Russell,6,0.1352203463203463,0
+Mexico City Grand Prix,Oscar Piastri,12,0.13168821733821734,0
+British Grand Prix,Lando Norris,6,0.12996248196248197,0
+Singapore Grand Prix,Isack Hadjar,22,0.12917624042624035,0
+Australian Grand Prix,Carlos Sainz,21,0.12788655788655787,0
+British Grand Prix,Oscar Piastri,8,0.1266920634920635,0
+United States Grand Prix,Oscar Piastri,7,0.12501746031746028,0
+Austrian Grand Prix,Isack Hadjar,8,0.11118650793650789,0
+Mexico City Grand Prix,Lando Norris,6,0.10978973248973248,0
+Japanese Grand Prix,Lewis Hamilton,6,0.10556154401154395,0
+Belgian Grand Prix,Lando Norris,13,0.1036531746031746,0
+Bahrain Grand Prix in Malaysia,Fernando Alonso,12,0.1032764790764791,0
+Australian Grand Prix,Lewis Hamilton,7,0.09798138528138524,0
+Belgian Grand Prix,Oscar Piastri,6,0.09555421245421246,0
+Chinese Grand Prix,Liam Lawson,14,0.09317886002886001,0
+Australian Grand Prix,Fernando Alonso,17,0.091158658008658,0
+Las Vegas Grand Prix,Arvid Lindblad,5,0.09092936507936507,0
+Austrian Grand Prix,Liam Lawson,9,0.0876722222222222,0
+Las Vegas Grand Prix,Charles Leclerc,10,0.08647191697191697,0
+Qatar Grand Prix,Liam Lawson,10,0.08341374458874456,0
+Singapore Grand Prix,George Russell,19,0.08309761904761907,0
+Qatar Grand Prix,Lewis Hamilton,9,0.08122186147186147,0
+British Grand Prix,Liam Lawson,10,0.08113100233100233,0
+Hungarian Grand Prix,Isack Hadjar,8,0.07916017316017317,0
+Canadian Grand Prix,Arvid Lindblad,9,0.07559365079365081,0
+Brazilian Grand Prix,Fernando Alonso,8,0.0738968253968254,0
+Singapore Grand Prix,Oliver Bearman,11,0.06922005772005772,0
+Abu Dhabi Grand Prix,Charles Leclerc,8,0.06788172383172383,0
+Miami Grand Prix,Carlos Sainz,13,0.06328326118326119,0
+Bahrain Grand Prix in Malaysia,Arvid Lindblad,22,0.06092813852813853,0
+Barcelona Grand Prix,Charles Leclerc,10,0.055576046176046175,0
+Barcelona Grand Prix,Arvid Lindblad,11,0.0533452380952381,0
+Qatar Grand Prix,Charles Leclerc,7,0.05162326839826839,0
+Italian Grand Prix,Liam Lawson,22,0.050968614718614726,0
+Abu Dhabi Grand Prix,Liam Lawson,10,0.048872871572871575,0
+Abu Dhabi Grand Prix,Oliver Bearman,14,0.04818406593406594,0
+Belgian Grand Prix,Gabriel Bortoleto,8,0.04805634920634921,0
+Austrian Grand Prix,Pierre Gasly,11,0.04773015873015872,0
+Chinese Grand Prix,Fernando Alonso,18,0.04694603174603175,0
+Hungarian Grand Prix,Arvid Lindblad,9,0.046265800865800864,0
+Qatar Grand Prix,Oliver Bearman,11,0.043168808968808974,0
+Mexico City Grand Prix,Isack Hadjar,7,0.0429468253968254,0
+Miami Grand Prix,Esteban Ocon,14,0.04249199134199135,0
+Spanish Grand Prix,Esteban Ocon,13,0.04171190476190476,0
+Italian Grand Prix,Arvid Lindblad,9,0.038340476190476196,0
+Italian Grand Prix,Esteban Ocon,14,0.03756984126984127,0
+Bahrain Grand Prix in Malaysia,Isack Hadjar,8,0.037475324675324675,0
+Las Vegas Grand Prix,Pierre Gasly,8,0.033828354978354964,0
+United States Grand Prix,Fernando Alonso,12,0.03315526695526695,0
+Abu Dhabi Grand Prix,Fernando Alonso,19,0.03286190476190476,0
+Hungarian Grand Prix,Pierre Gasly,12,0.029028571428571424,0
+Barcelona Grand Prix,Liam Lawson,8,0.0284952380952381,0
+Japanese Grand Prix,Nico Hülkenberg,13,0.028276190476190476,0
+Australian Grand Prix,Esteban Ocon,13,0.026911904761904762,0
+Azerbaijan Grand Prix,Esteban Ocon,13,0.026885714285714284,0
+Dutch Grand Prix,Liam Lawson,8,0.02664285714285714,0
+Japanese Grand Prix,Gabriel Bortoleto,9,0.026573015873015873,0
+British Grand Prix,Esteban Ocon,17,0.02546984126984127,0
+Chinese Grand Prix,Nico Hülkenberg,11,0.024580952380952384,0
+Canadian Grand Prix,Isack Hadjar,7,0.024076190476190477,0
+Australian Grand Prix,Arvid Lindblad,9,0.023892857142857143,0
+Miami Grand Prix,Nico Hülkenberg,10,0.023188095238095237,0
+Belgian Grand Prix,Arvid Lindblad,7,0.022947619047619047,0
+Azerbaijan Grand Prix,Lance Stroll,22,0.022916666666666665,0
+Spanish Grand Prix,Lance Stroll,21,0.02223968253968254,0
+Barcelona Grand Prix,Franco Colapinto,13,0.021651515151515147,0
+Dutch Grand Prix,Nico Hülkenberg,13,0.021366666666666666,0
+Monaco Grand Prix,Carlos Sainz,12,0.020907142857142857,0
+Canadian Grand Prix,Carlos Sainz,15,0.0204991341991342,0
+Monaco Grand Prix,Alexander Albon,11,0.020488888888888886,0
+Azerbaijan Grand Prix,Alexander Albon,12,0.02016796536796537,0
+Miami Grand Prix,Oliver Bearman,12,0.019647619047619046,0
+Australian Grand Prix,Oliver Bearman,12,0.019325396825396825,0
+Austrian Grand Prix,Arvid Lindblad,10,0.01918333333333333,0
+Las Vegas Grand Prix,Fernando Alonso,18,0.019139393939393942,0
+Italian Grand Prix,Carlos Sainz,13,0.01911111111111111,0
+Monaco Grand Prix,Oliver Bearman,19,0.01829343434343434,0
+Las Vegas Grand Prix,Liam Lawson,7,0.017969841269841268,0
+Australian Grand Prix,Pierre Gasly,14,0.017644444444444445,0
+Chinese Grand Prix,Esteban Ocon,13,0.017183333333333335,0
+Hungarian Grand Prix,Gabriel Bortoleto,14,0.017033333333333334,0
+Austrian Grand Prix,Fernando Alonso,21,0.016868498168498166,0
+Miami Grand Prix,Isack Hadjar,22,0.016765800865800866,0
+Italian Grand Prix,Lance Stroll,18,0.016547619047619047,0
+Australian Grand Prix,Gabriel Bortoleto,10,0.016211111111111114,0
+Qatar Grand Prix,Arvid Lindblad,8,0.015903679653679653,0
+Japanese Grand Prix,Oliver Bearman,18,0.015733333333333332,0
+Canadian Grand Prix,Pierre Gasly,14,0.015664285714285714,0
+Bahrain Grand Prix in Malaysia,Oliver Bearman,16,0.01539285714285714,0
+Monaco Grand Prix,Franco Colapinto,14,0.015228571428571428,0
+Dutch Grand Prix,Pierre Gasly,11,0.014766666666666664,0
+Mexico City Grand Prix,Arvid Lindblad,8,0.014180952380952381,0
+Austrian Grand Prix,Esteban Ocon,15,0.013634920634920635,0
+Singapore Grand Prix,Carlos Sainz,13,0.013595238095238094,0
+Qatar Grand Prix,Pierre Gasly,12,0.013333333333333332,0
+Japanese Grand Prix,Esteban Ocon,12,0.013297619047619048,0
+Singapore Grand Prix,Fernando Alonso,20,0.0132,0
+Bahrain Grand Prix in Malaysia,Gabriel Bortoleto,10,0.01305151515151515,0
+Qatar Grand Prix,Carlos Sainz,16,0.012962626262626262,0
+Dutch Grand Prix,Arvid Lindblad,10,0.012766666666666664,0
+Italian Grand Prix,Franco Colapinto,7,0.012595238095238097,0
+Singapore Grand Prix,Esteban Ocon,12,0.01242857142857143,0
+Abu Dhabi Grand Prix,Pierre Gasly,11,0.012333333333333333,0
+Miami Grand Prix,Franco Colapinto,8,0.012076190476190476,0
+Dutch Grand Prix,Esteban Ocon,15,0.012064285714285713,0
+Brazilian Grand Prix,Pierre Gasly,15,0.011995238095238095,0
+Hungarian Grand Prix,Lance Stroll,20,0.011968253968253966,0
+Las Vegas Grand Prix,Oliver Bearman,22,0.011842857142857141,0
+Barcelona Grand Prix,Carlos Sainz,16,0.011699999999999999,0
+Hungarian Grand Prix,Nico Hülkenberg,10,0.01161111111111111,0
+Azerbaijan Grand Prix,Pierre Gasly,7,0.0115,0
+Las Vegas Grand Prix,Nico Hülkenberg,12,0.011242857142857143,0
+Japanese Grand Prix,Carlos Sainz,16,0.010814285714285716,0
+Chinese Grand Prix,Pierre Gasly,7,0.010761904761904762,0
+Belgian Grand Prix,Nico Hülkenberg,12,0.010261904761904762,0
+Qatar Grand Prix,Fernando Alonso,19,0.010223809523809526,0
+Dutch Grand Prix,Lance Stroll,19,0.010190476190476189,0
+Monaco Grand Prix,Pierre Gasly,9,0.010166666666666666,0
+Spanish Grand Prix,Liam Lawson,8,0.01,0
+Mexico City Grand Prix,Nico Hülkenberg,10,0.009742857142857143,0
+Dutch Grand Prix,Franco Colapinto,14,0.0095,0
+Azerbaijan Grand Prix,Gabriel Bortoleto,17,0.009457142857142857,0
+Canadian Grand Prix,Oliver Bearman,16,0.009366666666666667,0
+Azerbaijan Grand Prix,Oliver Bearman,10,0.008966666666666666,0
+Brazilian Grand Prix,Oliver Bearman,6,0.008964285714285715,0
+Belgian Grand Prix,Sergio Pérez,18,0.008644444444444444,0
+Japanese Grand Prix,Fernando Alonso,21,0.008516666666666667,0
+Singapore Grand Prix,Pierre Gasly,7,0.0085,0
+Bahrain Grand Prix in Malaysia,Carlos Sainz,13,0.008461904761904762,0
+Dutch Grand Prix,Gabriel Bortoleto,9,0.008233333333333332,0
+Japanese Grand Prix,Pierre Gasly,7,0.0081,0
+Brazilian Grand Prix,Carlos Sainz,12,0.007957142857142857,0
+Singapore Grand Prix,Liam Lawson,8,0.007518181818181819,0
+Japanese Grand Prix,Lance Stroll,22,0.007183333333333332,0
+Azerbaijan Grand Prix,Franco Colapinto,9,0.007166666666666667,0
+Austrian Grand Prix,Valtteri Bottas,20,0.007076190476190477,0
+Hungarian Grand Prix,Fernando Alonso,16,0.007016666666666667,0
+Miami Grand Prix,Pierre Gasly,9,0.007,0
+Abu Dhabi Grand Prix,Carlos Sainz,15,0.00689047619047619,0
+Austrian Grand Prix,Carlos Sainz,17,0.006877777777777777,0
+Mexico City Grand Prix,Pierre Gasly,9,0.006666666666666667,0
+Monaco Grand Prix,Liam Lawson,10,0.006609523809523809,0
+Belgian Grand Prix,Liam Lawson,9,0.0066,0
+Mexico City Grand Prix,Oliver Bearman,14,0.0063,0
+Hungarian Grand Prix,Valtteri Bottas,21,0.006206349206349208,0
+United States Grand Prix,Liam Lawson,9,0.006166666666666666,0
+Italian Grand Prix,Oliver Bearman,11,0.0061,0
+Mexico City Grand Prix,Carlos Sainz,15,0.005866666666666666,0
+Mexico City Grand Prix,Fernando Alonso,17,0.0058,0
+Chinese Grand Prix,Sergio Pérez,21,0.0057,0
+Abu Dhabi Grand Prix,Nico Hülkenberg,12,0.005666666666666666,0
+British Grand Prix,Pierre Gasly,15,0.005666666666666666,0
+Austrian Grand Prix,Sergio Pérez,19,0.005628571428571428,0
+Azerbaijan Grand Prix,Valtteri Bottas,19,0.005547619047619048,0
+Spanish Grand Prix,Pierre Gasly,14,0.0055,0
+Bahrain Grand Prix in Malaysia,Esteban Ocon,17,0.0055,0
+United States Grand Prix,Esteban Ocon,15,0.0055,0
+Singapore Grand Prix,Nico Hülkenberg,10,0.005361904761904761,0
+Barcelona Grand Prix,Oliver Bearman,15,0.005333333333333333,0
+Qatar Grand Prix,Nico Hülkenberg,15,0.005314285714285714,0
+Bahrain Grand Prix in Malaysia,Liam Lawson,11,0.0053,0
+Azerbaijan Grand Prix,Fernando Alonso,21,0.005166666666666667,0
+Belgian Grand Prix,Pierre Gasly,10,0.005014285714285714,0
+Hungarian Grand Prix,Esteban Ocon,15,0.004933333333333334,0
+Spanish Grand Prix,Oliver Bearman,22,0.0048,0
+Singapore Grand Prix,Arvid Lindblad,9,0.004714285714285714,0
+Austrian Grand Prix,Nico Hülkenberg,14,0.0046,0
+Mexico City Grand Prix,Valtteri Bottas,21,0.004533333333333333,0
+Dutch Grand Prix,Fernando Alonso,18,0.004416666666666667,0
+Azerbaijan Grand Prix,Liam Lawson,11,0.004366666666666667,0
+Mexico City Grand Prix,Ryo Hirakawa,18,0.004342857142857143,0
+Japanese Grand Prix,Isack Hadjar,8,0.004333333333333333,0
+Barcelona Grand Prix,Esteban Ocon,17,0.004264285714285714,0
+Belgian Grand Prix,Valtteri Bottas,17,0.004214285714285715,0
+Chinese Grand Prix,Alexander Albon,22,0.004,0
+Chinese Grand Prix,Oliver Bearman,10,0.004,0
+Barcelona Grand Prix,Pierre Gasly,14,0.003999999999999999,0
+Hungarian Grand Prix,Oliver Bearman,17,0.003933333333333334,0
+Abu Dhabi Grand Prix,Sergio Pérez,22,0.003928571428571429,0
+Australian Grand Prix,Lance Stroll,22,0.0038666666666666663,0
+Canadian Grand Prix,Esteban Ocon,17,0.003833333333333333,0
+Monaco Grand Prix,Esteban Ocon,17,0.003833333333333333,0
+Miami Grand Prix,Valtteri Bottas,19,0.0038000000000000004,0
+Japanese Grand Prix,Valtteri Bottas,20,0.0038000000000000004,0
+Austrian Grand Prix,Franco Colapinto,16,0.0037777777777777775,0
+United States Grand Prix,Oliver Bearman,13,0.00375,0
+Japanese Grand Prix,Sergio Pérez,19,0.0037,0
+British Grand Prix,Gabriel Bortoleto,11,0.003698412698412698,0
+Belgian Grand Prix,Carlos Sainz,19,0.003666666666666666,0
+Australian Grand Prix,Sergio Pérez,18,0.003533333333333333,0
+Italian Grand Prix,Yuki Tsunoda,15,0.0035,0
+Dutch Grand Prix,Yuki Tsunoda,12,0.0034999999999999996,0
+Canadian Grand Prix,Nico Hülkenberg,11,0.0034666666666666665,0
+United States Grand Prix,Pierre Gasly,10,0.0034666666666666665,0
+Belgian Grand Prix,Fernando Alonso,22,0.003416666666666667,0
+Canadian Grand Prix,Fernando Alonso,19,0.0033809523809523808,0
+Brazilian Grand Prix,Arvid Lindblad,18,0.00325,0
+Hungarian Grand Prix,Carlos Sainz,18,0.003211111111111111,0
+Abu Dhabi Grand Prix,Arvid Lindblad,9,0.003,0
+Belgian Grand Prix,Franco Colapinto,11,0.003,0
+British Grand Prix,Fernando Alonso,21,0.002928571428571429,0
+Australian Grand Prix,Valtteri Bottas,19,0.002928571428571429,0
+Hungarian Grand Prix,Alexander Albon,19,0.002777777777777778,0
+Spanish Grand Prix,Nico Hülkenberg,11,0.002761904761904762,0
+Austrian Grand Prix,Oliver Bearman,13,0.0027,0
+Italian Grand Prix,Alexander Albon,20,0.0026666666666666666,0
+Italian Grand Prix,Fernando Alonso,21,0.0026666666666666666,0
+Las Vegas Grand Prix,Carlos Sainz,20,0.0026666666666666666,0
+Italian Grand Prix,Nico Hülkenberg,12,0.0026666666666666666,0
+Austrian Grand Prix,Lance Stroll,22,0.0026,0
+Hungarian Grand Prix,Liam Lawson,11,0.0025,0
+Italian Grand Prix,Gabriel Bortoleto,10,0.0024444444444444444,0
+British Grand Prix,Arvid Lindblad,9,0.0022666666666666664,0
+Austrian Grand Prix,Gabriel Bortoleto,12,0.002142857142857143,0
+Barcelona Grand Prix,Gabriel Bortoleto,12,0.002142857142857143,0
+British Grand Prix,Franco Colapinto,19,0.002142857142857143,0
+Monaco Grand Prix,Gabriel Bortoleto,16,0.002142857142857143,0
+Canadian Grand Prix,Gabriel Bortoleto,13,0.002142857142857143,0
+Brazilian Grand Prix,Rafael Camara,11,0.002,0
+Belgian Grand Prix,Oliver Bearman,14,0.0018333333333333333,0
+Azerbaijan Grand Prix,Carlos Sainz,14,0.0018333333333333333,0
+United States Grand Prix,Valtteri Bottas,19,0.00175,0
+Miami Grand Prix,Arvid Lindblad,16,0.00175,0
+Chinese Grand Prix,Isack Hadjar,9,0.0017142857142857142,0
+Mexico City Grand Prix,Lance Stroll,19,0.0016,0
+United States Grand Prix,Lance Stroll,22,0.0016,0
+Bahrain Grand Prix in Malaysia,Lance Stroll,14,0.0016,0
+Singapore Grand Prix,Lance Stroll,21,0.0016,0
+Austrian Grand Prix,Alexander Albon,18,0.0015,0
+Australian Grand Prix,Nico Hülkenberg,11,0.0015,0
+United States Grand Prix,Carlos Sainz,16,0.0015,0
+Dutch Grand Prix,Alexander Albon,16,0.0015,0
+British Grand Prix,Nico Hülkenberg,12,0.0015,0
+Miami Grand Prix,Liam Lawson,11,0.0015,0
+Miami Grand Prix,Sergio Pérez,20,0.0015,0
+Belgian Grand Prix,Lance Stroll,20,0.0014285714285714286,0
+Azerbaijan Grand Prix,Nico Hülkenberg,18,0.0014285714285714286,0
+Qatar Grand Prix,Sergio Pérez,22,0.0014285714285714286,0
+Bahrain Grand Prix in Malaysia,Valtteri Bottas,19,0.0013333333333333333,0
+Dutch Grand Prix,Valtteri Bottas,21,0.0013333333333333333,0
+British Grand Prix,Oliver Bearman,13,0.0013333333333333333,0
+United States Grand Prix,Sergio Pérez,18,0.0013333333333333333,0
+Singapore Grand Prix,Valtteri Bottas,18,0.0013333333333333333,0
+Singapore Grand Prix,Sergio Pérez,17,0.0013333333333333333,0
+Mexico City Grand Prix,Franco Colapinto,11,0.0013333333333333333,0
+Las Vegas Grand Prix,Franco Colapinto,9,0.0012727272727272728,0
+Hungarian Grand Prix,Franco Colapinto,13,0.0012,0
+Qatar Grand Prix,Valtteri Bottas,21,0.0012,0
+Mexico City Grand Prix,Alexander Albon,16,0.0012,0
+Brazilian Grand Prix,Valtteri Bottas,17,0.0012,0
+Abu Dhabi Grand Prix,Valtteri Bottas,21,0.0012,0
+Las Vegas Grand Prix,Valtteri Bottas,19,0.0012,0
+Brazilian Grand Prix,Alexander Albon,9,0.0011428571428571427,0
+Barcelona Grand Prix,Alexander Albon,18,0.001,0
+Barcelona Grand Prix,Nico Hülkenberg,9,0.001,0
+Azerbaijan Grand Prix,Sergio Pérez,20,0.001,0
+United States Grand Prix,Nico Hülkenberg,11,0.001,0
+Spanish Grand Prix,Yuki Tsunoda,15,0.001,0
+Spanish Grand Prix,Gabriel Bortoleto,12,0.0008,0
+Italian Grand Prix,Valtteri Bottas,16,0.0006666666666666666,0
+Monaco Grand Prix,Valtteri Bottas,20,0.0006666666666666666,0
+Monaco Grand Prix,Fernando Alonso,21,0.0006666666666666666,0
+Canadian Grand Prix,Valtteri Bottas,21,0.0006666666666666666,0
+Bahrain Grand Prix in Malaysia,Franco Colapinto,21,0.0006666666666666666,0
+Barcelona Grand Prix,Valtteri Bottas,20,0.0006666666666666666,0
+Spanish Grand Prix,Fernando Alonso,17,0.0006666666666666666,0
+Canadian Grand Prix,Sergio Pérez,20,0.0005,0
+Mexico City Grand Prix,Sergio Pérez,20,0.0005,0
+Hungarian Grand Prix,Sergio Pérez,22,0.0005,0
+Barcelona Grand Prix,Sergio Pérez,19,0.0005,0
+Monaco Grand Prix,Sergio Pérez,18,0.0005,0
+Belgian Grand Prix,Esteban Ocon,16,0.0005,0
+Bahrain Grand Prix in Malaysia,Pierre Gasly,9,0.0005,0
+Dutch Grand Prix,Carlos Sainz,17,0.0005,0
+Dutch Grand Prix,Sergio Pérez,22,0.0005,0
+British Grand Prix,Carlos Sainz,14,0.0005,0
+Abu Dhabi Grand Prix,Alexander Albon,17,0.0,0
+Abu Dhabi Grand Prix,Franco Colapinto,13,0.0,0
+Abu Dhabi Grand Prix,Gabriel Bortoleto,16,0.0,0
+Monaco Grand Prix,Lance Stroll,22,0.0,0
+Monaco Grand Prix,Nico Hülkenberg,13,0.0,0
+Spanish Grand Prix,Arvid Lindblad,10,0.0,0
+Spanish Grand Prix,Alexander Albon,16,0.0,0
+Italian Grand Prix,Sergio Pérez,17,0.0,0
+British Grand Prix,Alexander Albon,16,0.0,0
+Barcelona Grand Prix,Fernando Alonso,22,0.0,0
+Bahrain Grand Prix in Malaysia,Alexander Albon,18,0.0,0
+Spanish Grand Prix,Franco Colapinto,9,0.0,0
+Spanish Grand Prix,Valtteri Bottas,19,0.0,0
+Qatar Grand Prix,Franco Colapinto,14,0.0,0
+Chinese Grand Prix,Franco Colapinto,12,0.0,0
+Barcelona Grand Prix,Lance Stroll,21,0.0,0
+Spanish Grand Prix,Carlos Sainz,20,0.0,0
+Spanish Grand Prix,Sergio Pérez,18,0.0,0
+Azerbaijan Grand Prix,Arvid Lindblad,15,0.0,0
+Chinese Grand Prix,Valtteri Bottas,19,0.0,0
+Qatar Grand Prix,Gabriel Bortoleto,13,0.0,0
+Chinese Grand Prix,Gabriel Bortoleto,16,0.0,0
+Bahrain Grand Prix in Malaysia,Nico Hülkenberg,15,0.0,0
+Bahrain Grand Prix in Malaysia,Sergio Pérez,20,0.0,0
+Mexico City Grand Prix,Gabriel Bortoleto,13,0.0,0
+Singapore Grand Prix,Alexander Albon,16,0.0,0
+Singapore Grand Prix,Gabriel Bortoleto,14,0.0,0
+Canadian Grand Prix,Lance Stroll,22,0.0,0
+Canadian Grand Prix,Liam Lawson,12,0.0,0
+Singapore Grand Prix,Franco Colapinto,15,0.0,0
+Monaco Grand Prix,Arvid Lindblad,15,0.0,0
+United States Grand Prix,Gabriel Bortoleto,21,0.0,0
+United States Grand Prix,Arvid Lindblad,14,0.0,0
+United States Grand Prix,Alexander Albon,17,0.0,0
+United States Grand Prix,Franco Colapinto,20,0.0,0
+Canadian Grand Prix,Franco Colapinto,10,0.0,0
+British Grand Prix,Sergio Pérez,20,0.0,0
+Canadian Grand Prix,Alexander Albon,18,0.0,0
+British Grand Prix,Valtteri Bottas,18,0.0,0
+Miami Grand Prix,Lance Stroll,18,0.0,0
+Las Vegas Grand Prix,Gabriel Bortoleto,13,0.0,0
+Brazilian Grand Prix,Lance Stroll,16,0.0,0
+Miami Grand Prix,Fernando Alonso,17,0.0,0
+Brazilian Grand Prix,Gabriel Bortoleto,19,0.0,0
+Dutch Grand Prix,Oliver Bearman,20,0.0,0
+Miami Grand Prix,Gabriel Bortoleto,21,0.0,0
+Las Vegas Grand Prix,Alexander Albon,14,0.0,0
+Brazilian Grand Prix,Sergio Pérez,22,0.0,0
+Brazilian Grand Prix,Franco Colapinto,13,0.0,0
+Japanese Grand Prix,Liam Lawson,14,0.0,0
+Miami Grand Prix,Alexander Albon,15,0.0,0
+Japanese Grand Prix,Arvid Lindblad,10,0.0,0
+Japanese Grand Prix,Alexander Albon,17,0.0,0
+Chinese Grand Prix,Lance Stroll,20,0.0,0
+British Grand Prix,Lance Stroll,22,0.0,0
+Belgian Grand Prix,Alexander Albon,15,0.0,0
+Las Vegas Grand Prix,Rafael Camara,15,0.0,0
+Las Vegas Grand Prix,Sergio Pérez,16,0.0,0
+Japanese Grand Prix,Franco Colapinto,15,0.0,0
+Qatar Grand Prix,Rafael Camara,18,0.0,0
+Qatar Grand Prix,Alexander Albon,17,0.0,0
+Las Vegas Grand Prix,Lance Stroll,21,0.0,0
+Qatar Grand Prix,Lance Stroll,20,0.0,0
+Australian Grand Prix,Franco Colapinto,16,0.0,0
+Abu Dhabi Grand Prix,Rafael Camara,18,0.0,0
+Australian Grand Prix,Alexander Albon,15,0.0,0
+Abu Dhabi Grand Prix,Lance Stroll,20,0.0,0
