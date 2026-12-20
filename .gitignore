@@ -45,3 +45,6 @@ Thumbs.db
 
 # Local modernization tooling
 .github/modernize/
+
+# Generated synthetic CI dataset
+tests/fixtures/synthetic_f1.csv
