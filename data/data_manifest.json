@@ -1,4 +1,3 @@
-
 {
     "manifest_version": "1.0.0",
     "artifact_version": "2.0.0",
@@ -7,7 +6,10 @@
         "name": "Jolpica F1 API",
         "api_url": "https://api.jolpi.ca/ergast/f1",
         "repository": "https://github.com/jolpica/jolpica-f1",
-        "redistribution_status": "unverified"
+        "redistribution_status": "unverified",
+        "terms_url": "https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md",
+        "license_review_status": "pending_confirmation",
+        "intended_use": "educational_and_portfolio_demonstration"
     },
     "dataset": {
         "path": "data/processed/f1_merged.csv",
