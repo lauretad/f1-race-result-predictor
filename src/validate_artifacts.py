@@ -1,4 +1,3 @@
-
 """Validate runtime dataset and model artifact integrity."""
 
 import hashlib
@@ -6,7 +5,6 @@ import json
 from pathlib import Path
 
 import pandas as pd
-
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "data" / "data_manifest.json"
@@ -37,9 +35,7 @@ def validate_file(relative_path, expected_hash):
     path = ROOT / relative_path
 
     if not path.is_file():
-        raise FileNotFoundError(
-            f"Required artifact not found: {relative_path}"
-        )
+        raise FileNotFoundError(f"Required artifact not found: {relative_path}")
 
     actual_hash = calculate_sha256(path)
 
@@ -64,18 +60,12 @@ def validate_dataset(metadata):
         "start_season": int(df["season"].min()),
         "end_season": int(df["season"].max()),
         "seasons": df["season"].nunique(),
-        "races": df[
-            ["season", "round"]
-        ].drop_duplicates().shape[0],
+        "races": df[["season", "round"]].drop_duplicates().shape[0],
         "drivers": df["driver_id"].nunique(),
         "constructors": df["constructor_id"].nunique(),
         "circuits": df["circuit_id"].nunique(),
-        "duplicate_records": int(
-            df.duplicated(metadata["primary_key"]).sum()
-        ),
-        "latest_race_date": str(
-            pd.to_datetime(df["race_date"]).max().date()
-        ),
+        "duplicate_records": int(df.duplicated(metadata["primary_key"]).sum()),
+        "latest_race_date": str(pd.to_datetime(df["race_date"]).max().date()),
     }
 
     for key, actual_value in actual.items():
@@ -100,21 +90,14 @@ def validate_model_config(model):
         config = json.load(file)
 
     if config["model_name"] != model["name"]:
-        raise ValueError(
-            f"Model name mismatch: {model['name']}"
-        )
+        raise ValueError(f"Model name mismatch: {model['name']}")
 
     actual_feature_count = len(config["features"])
 
     if actual_feature_count != model["feature_count"]:
-        raise ValueError(
-            f"Feature count mismatch: {model['name']}"
-        )
+        raise ValueError(f"Feature count mismatch: {model['name']}")
 
-    print(
-        f"[PASS] {model['name']} configuration "
-        f"({actual_feature_count} features)"
-    )
+    print(f"[PASS] {model['name']} configuration ({actual_feature_count} features)")
 
 
 def main():

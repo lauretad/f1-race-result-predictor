@@ -1,22 +1,20 @@
-
-import pandas as pd
-import numpy as np
-import joblib
-
 from pathlib import Path
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
+
+import joblib
+import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
     average_precision_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
+from sklearn.pipeline import Pipeline
 
 # --------------------------------------------------
 # 1. PATHS
@@ -40,7 +38,7 @@ FEATURES = [
     "driver_last_3_avg",
     "driver_last_3_points_avg",
     "driver_previous_points",
-    "constructor_avg_finish"
+    "constructor_avg_finish",
 ]
 
 TARGET = "top_3"
@@ -73,18 +71,23 @@ print(f"Testing Top 3 records: {y_test.sum()}")
 # 4. BUILD MODEL PIPELINE
 # --------------------------------------------------
 
-model = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("classifier", RandomForestClassifier(
-        n_estimators=500,
-        max_depth=None,
-        min_samples_split=4,
-        min_samples_leaf=2,
-        class_weight="balanced",
-        random_state=42,
-        n_jobs=-1
-    ))
-])
+model = Pipeline(
+    [
+        ("imputer", SimpleImputer(strategy="median")),
+        (
+            "classifier",
+            RandomForestClassifier(
+                n_estimators=500,
+                max_depth=None,
+                min_samples_split=4,
+                min_samples_leaf=2,
+                class_weight="balanced",
+                random_state=42,
+                n_jobs=-1,
+            ),
+        ),
+    ]
+)
 
 # --------------------------------------------------
 # 5. TRAIN
@@ -136,10 +139,9 @@ print(cm)
 
 classifier = model.named_steps["classifier"]
 
-importance = pd.DataFrame({
-    "feature": FEATURES,
-    "importance": classifier.feature_importances_
-}).sort_values("importance", ascending=False)
+importance = pd.DataFrame(
+    {"feature": FEATURES, "importance": classifier.feature_importances_}
+).sort_values("importance", ascending=False)
 
 print("\nFEATURE IMPORTANCE")
 print(importance.to_string(index=False))

@@ -1,20 +1,15 @@
-
 import numpy as np
-
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
 
 
 class PairwiseRanker:
-
     def __init__(self, features):
 
         self.features = list(features)
 
-        self.imputer = SimpleImputer(
-            strategy="median"
-        )
+        self.imputer = SimpleImputer(strategy="median")
 
         self.scaler = StandardScaler()
 
@@ -42,22 +37,14 @@ class PairwiseRanker:
         )
 
         for _, race in race_groups:
+            podium_indices = race.index[race["top_3"] == 1].to_numpy()
 
-            podium_indices = race.index[
-                race["top_3"] == 1
-            ].to_numpy()
-
-            non_podium_indices = race.index[
-                race["top_3"] == 0
-            ].to_numpy()
+            non_podium_indices = race.index[race["top_3"] == 0].to_numpy()
 
             for positive_index in podium_indices:
-
                 for negative_index in non_podium_indices:
-
                     difference = (
-                        transformed[positive_index]
-                        - transformed[negative_index]
+                        transformed[positive_index] - transformed[negative_index]
                     )
 
                     # Podium driver preferred
@@ -71,10 +58,7 @@ class PairwiseRanker:
                     pair_targets.append(0)
 
         if not pair_features:
-
-            raise ValueError(
-                "No valid training pairs created."
-            )
+            raise ValueError("No valid training pairs created.")
 
         return (
             np.asarray(pair_features),
@@ -93,9 +77,7 @@ class PairwiseRanker:
 
         X_imputed = self.imputer.fit_transform(X)
 
-        X_scaled = self.scaler.fit_transform(
-            X_imputed
-        )
+        X_scaled = self.scaler.fit_transform(X_imputed)
 
         X_pairs, y_pairs = self.create_pairs(
             df,
@@ -120,21 +102,14 @@ class PairwiseRanker:
     def predict_scores(self, df):
 
         if not self.is_fitted:
-
-            raise RuntimeError(
-                "Pairwise ranker is not fitted."
-            )
+            raise RuntimeError("Pairwise ranker is not fitted.")
 
         X = df[self.features]
 
         X_imputed = self.imputer.transform(X)
 
-        X_scaled = self.scaler.transform(
-            X_imputed
-        )
+        X_scaled = self.scaler.transform(X_imputed)
 
-        scores = self.model.decision_function(
-            X_scaled
-        )
+        scores = self.model.decision_function(X_scaled)
 
         return scores

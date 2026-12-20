@@ -1,8 +1,6 @@
-
 from pathlib import Path
 
 import pandas as pd
-
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -29,12 +27,7 @@ def main():
     print("\n3. QUALIFYING MATCH")
     qualifying_keys = qualifying[keys].drop_duplicates()
 
-    comparison = race[keys].merge(
-        qualifying_keys,
-        on=keys,
-        how="left",
-        indicator=True
-    )
+    comparison = race[keys].merge(qualifying_keys, on=keys, how="left", indicator=True)
 
     matched = (comparison["_merge"] == "both").sum()
     unmatched = (comparison["_merge"] == "left_only").sum()

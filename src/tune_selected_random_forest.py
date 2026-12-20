@@ -1,18 +1,17 @@
-
-import pandas as pd
-import numpy as np
-
 from pathlib import Path
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
+
+import numpy as np
+import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
-    precision_score,
-    recall_score,
+    confusion_matrix,
     f1_score,
     precision_recall_curve,
-    confusion_matrix
+    precision_score,
+    recall_score,
 )
+from sklearn.pipeline import Pipeline
 
 DATA_PATH = Path("data/processed/f1_features.csv")
 THRESHOLD_PATH = Path("models/selected_random_forest_threshold.txt")
@@ -23,7 +22,7 @@ FEATURES = [
     "driver_avg_finish",
     "driver_last_3_avg",
     "driver_last_3_points_avg",
-    "driver_previous_points"
+    "driver_previous_points",
 ]
 
 TARGET = "top_3"
@@ -48,17 +47,22 @@ print(f"Training records: {len(X_train)}")
 print(f"Validation records: {len(X_val)}")
 
 # Build model
-model = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("classifier", RandomForestClassifier(
-        n_estimators=500,
-        min_samples_split=4,
-        min_samples_leaf=2,
-        class_weight="balanced",
-        random_state=42,
-        n_jobs=-1
-    ))
-])
+model = Pipeline(
+    [
+        ("imputer", SimpleImputer(strategy="median")),
+        (
+            "classifier",
+            RandomForestClassifier(
+                n_estimators=500,
+                min_samples_split=4,
+                min_samples_leaf=2,
+                class_weight="balanced",
+                random_state=42,
+                n_jobs=-1,
+            ),
+        ),
+    ]
+)
 
 # Train
 print("\nTraining model...")
@@ -68,15 +72,9 @@ model.fit(X_train, y_train)
 y_prob = model.predict_proba(X_val)[:, 1]
 
 # Threshold optimization
-precision, recall, thresholds = precision_recall_curve(
-    y_val,
-    y_prob
-)
+precision, recall, thresholds = precision_recall_curve(y_val, y_prob)
 
-f1_scores = (
-    2 * precision[:-1] * recall[:-1]
-    / (precision[:-1] + recall[:-1] + 1e-10)
-)
+f1_scores = 2 * precision[:-1] * recall[:-1] / (precision[:-1] + recall[:-1] + 1e-10)
 
 best_index = np.argmax(f1_scores)
 best_threshold = thresholds[best_index]
@@ -111,10 +109,7 @@ for threshold in [0.30, 0.40, 0.50, best_threshold]:
 # Save threshold
 THRESHOLD_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-THRESHOLD_PATH.write_text(
-    f"{best_threshold:.8f}",
-    encoding="utf-8"
-)
+THRESHOLD_PATH.write_text(f"{best_threshold:.8f}", encoding="utf-8")
 
 print(f"\nThreshold saved: {THRESHOLD_PATH}")
 print("\nSELECTED MODEL TUNING COMPLETED!")

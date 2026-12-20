@@ -1,6 +1,4 @@
-
 from fastapi.testclient import TestClient
-
 from src.prediction_api import app
 
 client = TestClient(app)
@@ -33,7 +31,7 @@ def test_valid_prediction():
         "driver_avg_finish": 3.5,
         "driver_last_3_avg": 2.3,
         "driver_last_3_points_avg": 20.0,
-        "driver_previous_points": 250.0
+        "driver_previous_points": 250.0,
     }
 
     response = client.post("/predict", json=payload)
@@ -56,7 +54,7 @@ def test_invalid_grid():
         "driver_avg_finish": 3.5,
         "driver_last_3_avg": 2.3,
         "driver_last_3_points_avg": 20.0,
-        "driver_previous_points": 250.0
+        "driver_previous_points": 250.0,
     }
 
     response = client.post("/predict", json=payload)
@@ -65,11 +63,7 @@ def test_invalid_grid():
 
 
 def test_missing_input():
-    payload = {
-        "grid": 1,
-        "best_qualifying_time": 90.5,
-        "driver_avg_finish": 3.5
-    }
+    payload = {"grid": 1, "best_qualifying_time": 90.5, "driver_avg_finish": 3.5}
 
     response = client.post("/predict", json=payload)
 
@@ -126,19 +120,13 @@ def test_driver_name_with_special_characters():
 
 
 def test_prediction_with_real_driver_statistics():
-    stats_response = client.get(
-        "/drivers/Max%20Verstappen/stats"
-    )
+    stats_response = client.get("/drivers/Max%20Verstappen/stats")
 
     assert stats_response.status_code == 200
 
     stats = stats_response.json()["statistics"]
 
-    payload = {
-        "grid": 1,
-        "best_qualifying_time": 90.5,
-        **stats
-    }
+    payload = {"grid": 1, "best_qualifying_time": 90.5, **stats}
 
     response = client.post("/predict", json=payload)
 
@@ -149,9 +137,7 @@ def test_prediction_with_real_driver_statistics():
     assert data["prediction"] in [0, 1]
     assert 0 <= data["top_3_probability"] <= 1
 
-    expected_prediction = int(
-        data["top_3_probability"] >= data["decision_threshold"]
-    )
+    expected_prediction = int(data["top_3_probability"] >= data["decision_threshold"])
 
     assert data["prediction"] == expected_prediction
 
@@ -204,39 +190,23 @@ def test_valid_race_prediction():
 
     rankings = data["driver_rankings"]
 
-    probabilities = [
-        driver["top_3_probability"]
-        for driver in rankings
-    ]
+    probabilities = [driver["top_3_probability"] for driver in rankings]
 
-    assert all(
-        0 <= probability <= 1
-        for probability in probabilities
-    )
+    assert all(0 <= probability <= 1 for probability in probabilities)
 
     assert probabilities == sorted(
         probabilities,
         reverse=True,
     )
 
-    assert [
-        driver["probability_rank"]
-        for driver in rankings
-    ] == [1, 2, 3, 4]
+    assert [driver["probability_rank"] for driver in rankings] == [1, 2, 3, 4]
 
-    assert sum(
-        driver["podium_candidate"]
-        for driver in rankings
-    ) == 3
+    assert sum(driver["podium_candidate"] for driver in rankings) == 3
 
     assert data["podium_candidates"] == rankings[:3]
 
-    assert {
-        driver["driver_name"]
-        for driver in rankings
-    } == {
-        driver["driver_name"]
-        for driver in payload["participants"]
+    assert {driver["driver_name"] for driver in rankings} == {
+        driver["driver_name"] for driver in payload["participants"]
     }
 
 
@@ -258,9 +228,7 @@ def test_race_with_duplicate_drivers():
 
     payload = create_race_payload()
 
-    payload["participants"][1]["driver_name"] = (
-        "Max Verstappen"
-    )
+    payload["participants"][1]["driver_name"] = "Max Verstappen"
 
     response = client.post(
         "/predict-race",
@@ -284,9 +252,7 @@ def test_race_with_duplicate_grid_positions():
 
     assert response.status_code == 400
 
-    assert "Duplicate grid positions" in (
-        response.json()["detail"]
-    )
+    assert "Duplicate grid positions" in (response.json()["detail"])
 
 
 def test_race_with_invalid_grid():
@@ -321,9 +287,7 @@ def test_race_with_unknown_driver():
 
     payload = create_race_payload()
 
-    payload["participants"][0]["driver_name"] = (
-        "Unknown Driver"
-    )
+    payload["participants"][0]["driver_name"] = "Unknown Driver"
 
     response = client.post(
         "/predict-race",

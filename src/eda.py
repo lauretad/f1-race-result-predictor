@@ -1,8 +1,6 @@
-
 from pathlib import Path
 
 import pandas as pd
-
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
@@ -41,7 +39,7 @@ def season_analysis(df):
         races=("round", "nunique"),
         drivers=("driver_id", "nunique"),
         constructors=("constructor_id", "nunique"),
-        total_points=("points", "sum")
+        total_points=("points", "sum"),
     )
 
     print(summary.to_string())
@@ -56,13 +54,10 @@ def driver_analysis(df):
         wins=("position", lambda x: (x == 1).sum()),
         podiums=("position", lambda x: (x <= 3).sum()),
         points=("points", "sum"),
-        races=("position", "count")
+        races=("position", "count"),
     )
 
-    drivers = drivers.sort_values(
-        by=["wins", "podiums", "points"],
-        ascending=False
-    )
+    drivers = drivers.sort_values(by=["wins", "podiums", "points"], ascending=False)
 
     print(drivers.head(10).to_string())
 
@@ -75,13 +70,10 @@ def constructor_analysis(df):
     constructors = df.groupby("constructor_name").agg(
         wins=("position", lambda x: (x == 1).sum()),
         podiums=("position", lambda x: (x <= 3).sum()),
-        points=("points", "sum")
+        points=("points", "sum"),
     )
 
-    constructors = constructors.sort_values(
-        by=["points", "wins"],
-        ascending=False
-    )
+    constructors = constructors.sort_values(by=["points", "wins"], ascending=False)
 
     print(constructors.head(10).to_string())
 
@@ -91,34 +83,19 @@ def grid_analysis(df):
     print("5. GRID POSITION ANALYSIS")
     print("=" * 50)
 
-    valid = df[
-        (df["grid"] > 0) &
-        (df["position"] > 0)
-    ].copy()
+    valid = df[(df["grid"] > 0) & (df["position"] > 0)].copy()
 
-    valid["positions_gained"] = (
-        valid["grid"] - valid["position"]
-    )
+    valid["positions_gained"] = valid["grid"] - valid["position"]
 
     print("Records included:", len(valid))
-    print(
-        "Average starting position:",
-        round(valid["grid"].mean(), 2)
-    )
-    print(
-        "Average finishing position:",
-        round(valid["position"].mean(), 2)
-    )
-    print(
-        "Average positions gained:",
-        round(valid["positions_gained"].mean(), 2)
-    )
+    print("Average starting position:", round(valid["grid"].mean(), 2))
+    print("Average finishing position:", round(valid["position"].mean(), 2))
+    print("Average positions gained:", round(valid["positions_gained"].mean(), 2))
 
     print("\nAverage finish by starting position:")
 
     grid_summary = valid.groupby("grid").agg(
-        average_finish=("position", "mean"),
-        race_records=("position", "count")
+        average_finish=("position", "mean"), race_records=("position", "count")
     )
 
     print(grid_summary.head(15).round(2).to_string())

@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -8,6 +7,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from src.driver_stats import get_driver_names, get_driver_stats
+from src.prediction_api_v2 import router as v2_router
 from src.race_prediction import predict_race
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -36,6 +36,7 @@ class PredictionInput(BaseModel):
     driver_last_3_points_avg: float = Field(ge=0)
     driver_previous_points: float = Field(ge=0)
 
+
 class RaceParticipant(BaseModel):
     driver_name: str = Field(min_length=1)
     grid: int = Field(ge=1, le=30)
@@ -50,6 +51,7 @@ class RacePredictionInput(BaseModel):
         min_length=3,
         max_length=30,
     )
+
 
 @app.get("/")
 def root():
@@ -119,10 +121,7 @@ def predict(data: PredictionInput):
 @app.post("/predict-race")
 def race_prediction(data: RacePredictionInput):
 
-    participants = [
-        participant.model_dump()
-        for participant in data.participants
-    ]
+    participants = [participant.model_dump() for participant in data.participants]
 
     try:
         results = predict_race(
@@ -138,11 +137,7 @@ def race_prediction(data: RacePredictionInput):
             detail=str(error),
         ) from error
 
-    podium_candidates = [
-        result
-        for result in results
-        if result["podium_candidate"]
-    ]
+    podium_candidates = [result for result in results if result["podium_candidate"]]
 
     return {
         "model": CONFIG["model_name"],
@@ -152,6 +147,5 @@ def race_prediction(data: RacePredictionInput):
         "driver_rankings": results,
     }
 
-from src.prediction_api_v2 import router as v2_router
 
 app.include_router(v2_router)

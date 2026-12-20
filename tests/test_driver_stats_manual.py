@@ -1,6 +1,4 @@
-
 from src.driver_stats import get_driver_names, get_driver_stats
-
 
 drivers = get_driver_names()
 

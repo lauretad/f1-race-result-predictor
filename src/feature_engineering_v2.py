@@ -1,18 +1,12 @@
-
 from pathlib import Path
 
 import pandas as pd
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-INPUT_PATH = (
-    BASE_DIR / "data" / "processed" / "f1_features.csv"
-)
+INPUT_PATH = BASE_DIR / "data" / "processed" / "f1_features.csv"
 
-OUTPUT_PATH = (
-    BASE_DIR / "data" / "processed" / "f1_features_v2.csv"
-)
+OUTPUT_PATH = BASE_DIR / "data" / "processed" / "f1_features_v2.csv"
 
 RACE_KEYS = ["season", "round"]
 
@@ -34,25 +28,17 @@ NEW_FEATURES = [
 # 1. LOAD DATA
 # --------------------------------------------------
 
+
 def load_data():
 
     df = pd.read_csv(INPUT_PATH)
 
-    df["race_date"] = pd.to_datetime(
-        df["race_date"]
-    )
+    df["race_date"] = pd.to_datetime(df["race_date"])
 
-    df = df.sort_values(
-        ["season", "round", "driver_id"]
-    ).reset_index(drop=True)
+    df = df.sort_values(["season", "round", "driver_id"]).reset_index(drop=True)
 
-    if df.duplicated(
-        ["season", "round", "driver_id"]
-    ).any():
-
-        raise ValueError(
-            "Duplicate race-driver records found."
-        )
+    if df.duplicated(["season", "round", "driver_id"]).any():
+        raise ValueError("Duplicate race-driver records found.")
 
     return df
 
@@ -61,34 +47,26 @@ def load_data():
 # 2. RELATIVE QUALIFYING FEATURES
 # --------------------------------------------------
 
+
 def add_qualifying_features(df):
 
     race_groups = df.groupby(RACE_KEYS)
 
-    fastest_time = race_groups[
-        "best_qualifying_time"
-    ].transform("min")
+    fastest_time = race_groups["best_qualifying_time"].transform("min")
 
-    df["qualifying_gap_to_fastest"] = (
-        df["best_qualifying_time"] - fastest_time
-    )
+    df["qualifying_gap_to_fastest"] = df["best_qualifying_time"] - fastest_time
 
     df["qualifying_gap_percentage"] = (
-        df["qualifying_gap_to_fastest"]
-        / fastest_time.where(fastest_time > 0)
+        df["qualifying_gap_to_fastest"] / fastest_time.where(fastest_time > 0)
     ) * 100
 
-    df["qualifying_rank"] = race_groups[
-        "best_qualifying_time"
-    ].rank(
+    df["qualifying_rank"] = race_groups["best_qualifying_time"].rank(
         method="min",
         ascending=True,
         na_option="keep",
     )
 
-    df["qualifying_missing"] = (
-        df["best_qualifying_time"].isna()
-    ).astype(int)
+    df["qualifying_missing"] = (df["best_qualifying_time"].isna()).astype(int)
 
     return df
 
@@ -97,6 +75,7 @@ def add_qualifying_features(df):
 # 3. RECENT DRIVER PERFORMANCE
 # --------------------------------------------------
 
+
 def add_driver_form_features(df):
 
     driver_groups = df.groupby(
@@ -104,24 +83,12 @@ def add_driver_form_features(df):
         sort=False,
     )
 
-    df["driver_last_5_avg"] = (
-        driver_groups["position"].transform(
-            lambda s: (
-                s.shift(1)
-                .rolling(5, min_periods=1)
-                .mean()
-            )
-        )
+    df["driver_last_5_avg"] = driver_groups["position"].transform(
+        lambda s: s.shift(1).rolling(5, min_periods=1).mean()
     )
 
-    df["driver_last_5_podium_rate"] = (
-        driver_groups["top_3"].transform(
-            lambda s: (
-                s.shift(1)
-                .rolling(5, min_periods=1)
-                .mean()
-            )
-        )
+    df["driver_last_5_podium_rate"] = driver_groups["top_3"].transform(
+        lambda s: s.shift(1).rolling(5, min_periods=1).mean()
     )
 
     return df
@@ -131,6 +98,7 @@ def add_driver_form_features(df):
 # 4. CURRENT SEASON PERFORMANCE
 # --------------------------------------------------
 
+
 def add_season_features(df):
 
     season_groups = df.groupby(
@@ -138,24 +106,12 @@ def add_season_features(df):
         sort=False,
     )
 
-    df["driver_season_avg_finish"] = (
-        season_groups["position"].transform(
-            lambda s: (
-                s.shift(1)
-                .expanding()
-                .mean()
-            )
-        )
+    df["driver_season_avg_finish"] = season_groups["position"].transform(
+        lambda s: s.shift(1).expanding().mean()
     )
 
-    df["driver_season_points"] = (
-        season_groups["points"].transform(
-            lambda s: (
-                s.shift(1)
-                .fillna(0)
-                .cumsum()
-            )
-        )
+    df["driver_season_points"] = season_groups["points"].transform(
+        lambda s: s.shift(1).fillna(0).cumsum()
     )
 
     return df
@@ -165,18 +121,16 @@ def add_season_features(df):
 # 5. RECENT CONSTRUCTOR PERFORMANCE
 # --------------------------------------------------
 
+
 def add_constructor_features(df):
 
-    constructor_races = (
-        df.groupby(
-            ["season", "round", "constructor_id"],
-            as_index=False,
-        )
-        .agg(
-            constructor_race_avg_finish=(
-                "position",
-                "mean",
-            )
+    constructor_races = df.groupby(
+        ["season", "round", "constructor_id"],
+        as_index=False,
+    ).agg(
+        constructor_race_avg_finish=(
+            "position",
+            "mean",
         )
     )
 
@@ -189,17 +143,9 @@ def add_constructor_features(df):
         sort=False,
     )
 
-    constructor_races["constructor_last_5_avg"] = (
-        constructor_groups[
-            "constructor_race_avg_finish"
-        ].transform(
-            lambda s: (
-                s.shift(1)
-                .rolling(5, min_periods=1)
-                .mean()
-            )
-        )
-    )
+    constructor_races["constructor_last_5_avg"] = constructor_groups[
+        "constructor_race_avg_finish"
+    ].transform(lambda s: s.shift(1).rolling(5, min_periods=1).mean())
 
     df = df.merge(
         constructor_races[
@@ -226,6 +172,7 @@ def add_constructor_features(df):
 # 6. CIRCUIT-SPECIFIC DRIVER PERFORMANCE
 # --------------------------------------------------
 
+
 def add_circuit_features(df):
 
     circuit_groups = df.groupby(
@@ -233,14 +180,8 @@ def add_circuit_features(df):
         sort=False,
     )
 
-    df["driver_circuit_avg_finish"] = (
-        circuit_groups["position"].transform(
-            lambda s: (
-                s.shift(1)
-                .expanding()
-                .mean()
-            )
-        )
+    df["driver_circuit_avg_finish"] = circuit_groups["position"].transform(
+        lambda s: s.shift(1).expanding().mean()
     )
 
     return df
@@ -249,6 +190,7 @@ def add_circuit_features(df):
 # --------------------------------------------------
 # 7. MAIN PIPELINE
 # --------------------------------------------------
+
 
 def main():
 
@@ -265,21 +207,15 @@ def main():
 
     df = add_constructor_features(df)
 
-    df = df.sort_values(
-        ["season", "round", "driver_id"]
-    ).reset_index(drop=True)
+    df = df.sort_values(["season", "round", "driver_id"]).reset_index(drop=True)
 
     df = add_circuit_features(df)
 
     assert len(df) == original_rows
 
-    assert len(df.columns) == (
-        original_columns + len(NEW_FEATURES)
-    )
+    assert len(df.columns) == (original_columns + len(NEW_FEATURES))
 
-    assert not df.duplicated(
-        ["season", "round", "driver_id"]
-    ).any()
+    assert not df.duplicated(["season", "round", "driver_id"]).any()
 
     df.to_csv(
         OUTPUT_PATH,
@@ -300,27 +236,18 @@ def main():
 
     print("\nNEW FEATURE STATISTICS:\n")
 
-    print(
-        df[NEW_FEATURES]
-        .describe()
-        .T
-        .to_string()
-    )
+    print(df[NEW_FEATURES].describe().T.to_string())
 
     print("\nMISSING VALUES:\n")
 
-    missing_summary = pd.DataFrame({
-        "missing_count": df[NEW_FEATURES].isna().sum(),
-        "missing_percentage": (
-            df[NEW_FEATURES].isna().mean() * 100
-        ),
-    })
-
-    print(
-        missing_summary.to_string(
-            float_format=lambda x: f"{x:.2f}"
-        )
+    missing_summary = pd.DataFrame(
+        {
+            "missing_count": df[NEW_FEATURES].isna().sum(),
+            "missing_percentage": (df[NEW_FEATURES].isna().mean() * 100),
+        }
     )
+
+    print(missing_summary.to_string(float_format=lambda x: f"{x:.2f}"))
 
     print("\nTARGET DISTRIBUTION:\n")
     print(df["top_3"].value_counts())

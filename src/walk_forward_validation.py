@@ -1,22 +1,19 @@
-
 from pathlib import Path
 
 import pandas as pd
-
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
+    average_precision_score,
+    f1_score,
     precision_score,
     recall_score,
-    f1_score,
     roc_auc_score,
-    average_precision_score,
 )
-
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
 DATA_PATH = Path("data/processed/f1_features.csv")
 REPORT_DIR = Path("reports")
@@ -48,30 +45,40 @@ SELECTED_FEATURES = [
 
 
 def create_logistic_regression():
-    return Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("scaler", StandardScaler()),
-        ("model", LogisticRegression(
-            max_iter=2000,
-            class_weight="balanced",
-            random_state=42,
-        )),
-    ])
+    return Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="median")),
+            ("scaler", StandardScaler()),
+            (
+                "model",
+                LogisticRegression(
+                    max_iter=2000,
+                    class_weight="balanced",
+                    random_state=42,
+                ),
+            ),
+        ]
+    )
 
 
 def create_random_forest():
-    return Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("model", RandomForestClassifier(
-            n_estimators=500,
-            max_depth=None,
-            min_samples_split=4,
-            min_samples_leaf=2,
-            class_weight="balanced",
-            random_state=42,
-            n_jobs=-1,
-        )),
-    ])
+    return Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="median")),
+            (
+                "model",
+                RandomForestClassifier(
+                    n_estimators=500,
+                    max_depth=None,
+                    min_samples_split=4,
+                    min_samples_leaf=2,
+                    class_weight="balanced",
+                    random_state=42,
+                    n_jobs=-1,
+                ),
+            ),
+        ]
+    )
 
 
 def evaluate(model, X_train, X_test, y_train, y_test):
@@ -82,19 +89,11 @@ def evaluate(model, X_train, X_test, y_train, y_test):
 
     return {
         "accuracy": accuracy_score(y_test, predictions),
-        "precision": precision_score(
-            y_test, predictions, zero_division=0
-        ),
-        "recall": recall_score(
-            y_test, predictions, zero_division=0
-        ),
-        "f1": f1_score(
-            y_test, predictions, zero_division=0
-        ),
+        "precision": precision_score(y_test, predictions, zero_division=0),
+        "recall": recall_score(y_test, predictions, zero_division=0),
+        "f1": f1_score(y_test, predictions, zero_division=0),
         "roc_auc": roc_auc_score(y_test, probabilities),
-        "pr_auc": average_precision_score(
-            y_test, probabilities
-        ),
+        "pr_auc": average_precision_score(y_test, probabilities),
     }
 
 
@@ -153,14 +152,16 @@ def main():
                 y_test,
             )
 
-            results.append({
-                "test_season": test_season,
-                "training_records": len(train),
-                "test_records": len(test),
-                "model": name,
-                "threshold": THRESHOLD,
-                **metrics,
-            })
+            results.append(
+                {
+                    "test_season": test_season,
+                    "training_records": len(train),
+                    "test_records": len(test),
+                    "model": name,
+                    "threshold": THRESHOLD,
+                    **metrics,
+                }
+            )
 
             print(
                 f"{name}: "
@@ -181,8 +182,7 @@ def main():
 
     summary = (
         comparison.groupby("model")[
-            ["accuracy", "precision", "recall", "f1",
-             "roc_auc", "pr_auc"]
+            ["accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc"]
         ]
         .mean()
         .sort_values("f1", ascending=False)

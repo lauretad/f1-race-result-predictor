@@ -1,4 +1,3 @@
-
 from functools import lru_cache
 
 from fastapi import APIRouter, HTTPException
@@ -7,7 +6,6 @@ from pydantic import BaseModel, Field
 from src.race_prediction_v2 import (
     RacePredictionEngineV2,
 )
-
 
 router = APIRouter(
     prefix="/v2",
@@ -19,6 +17,7 @@ router = APIRouter(
 # 1. MODEL INITIALIZATION
 # --------------------------------------------------
 
+
 @lru_cache(maxsize=1)
 def get_prediction_engine():
 
@@ -29,8 +28,8 @@ def get_prediction_engine():
 # 2. REQUEST SCHEMAS
 # --------------------------------------------------
 
-class RaceParticipantV2(BaseModel):
 
+class RaceParticipantV2(BaseModel):
     driver_id: str = Field(
         min_length=1,
         max_length=100,
@@ -60,7 +59,6 @@ class RaceParticipantV2(BaseModel):
 
 
 class RacePredictionRequestV2(BaseModel):
-
     season: int = Field(
         ge=2018,
         strict=True,
@@ -90,31 +88,25 @@ class RacePredictionRequestV2(BaseModel):
 # 3. HEALTH ENDPOINT
 # --------------------------------------------------
 
+
 @router.get("/health")
 def health_v2():
 
     engine = get_prediction_engine()
 
     return {
-
         "status": "ok",
-
         "model_loaded": True,
-
-        "model_version":
-            engine.config["model_version"],
-
-        "model_name":
-            engine.config["model_name"],
-
-        "feature_count":
-            len(engine.features),
+        "model_version": engine.config["model_version"],
+        "model_name": engine.config["model_name"],
+        "feature_count": len(engine.features),
     }
 
 
 # --------------------------------------------------
 # 4. MODEL INFORMATION
 # --------------------------------------------------
+
 
 @router.get("/model-info")
 def model_info_v2():
@@ -128,36 +120,31 @@ def model_info_v2():
 # 5. DATASET INFORMATION
 # --------------------------------------------------
 
+
 @router.get("/data-info")
 def data_info_v2():
 
     engine = get_prediction_engine()
 
-    return (
-        engine.feature_engine
-        .historical_engine
-        .get_metadata()
-    )
+    return engine.feature_engine.historical_engine.get_metadata()
 
 
 # --------------------------------------------------
 # 6. HISTORICAL DATA ACCESS
 # --------------------------------------------------
 
+
 def get_historical_dataframe():
 
     engine = get_prediction_engine()
 
-    return (
-        engine.feature_engine
-        .historical_engine
-        .df
-    )
+    return engine.feature_engine.historical_engine.df
 
 
 # --------------------------------------------------
 # 7. DRIVERS ENDPOINT
 # --------------------------------------------------
+
 
 @router.get("/drivers")
 def drivers_v2():
@@ -165,13 +152,10 @@ def drivers_v2():
     df = get_historical_dataframe()
 
     drivers = (
-
         df.drop_duplicates(
             subset=["driver_id"],
             keep="last",
-        )
-
-        [
+        )[
             [
                 "driver_id",
                 "driver_name",
@@ -179,25 +163,18 @@ def drivers_v2():
                 "constructor_name",
             ]
         ]
-
-        .rename(columns={
-
-            "constructor_id":
-                "last_known_constructor_id",
-
-            "constructor_name":
-                "last_known_constructor_name",
-        })
-
+        .rename(
+            columns={
+                "constructor_id": "last_known_constructor_id",
+                "constructor_name": "last_known_constructor_name",
+            }
+        )
         .sort_values("driver_name")
     )
 
     return {
-
         "total": len(drivers),
-
-        "drivers":
-            drivers.to_dict(orient="records"),
+        "drivers": drivers.to_dict(orient="records"),
     }
 
 
@@ -205,36 +182,25 @@ def drivers_v2():
 # 8. CONSTRUCTORS ENDPOINT
 # --------------------------------------------------
 
+
 @router.get("/constructors")
 def constructors_v2():
 
     df = get_historical_dataframe()
 
-    constructors = (
-
-        df.drop_duplicates(
-            subset=["constructor_id"],
-            keep="last",
-        )
-
+    constructors = df.drop_duplicates(
+        subset=["constructor_id"],
+        keep="last",
+    )[
         [
-            [
-                "constructor_id",
-                "constructor_name",
-            ]
+            "constructor_id",
+            "constructor_name",
         ]
-
-        .sort_values("constructor_name")
-    )
+    ].sort_values("constructor_name")
 
     return {
-
         "total": len(constructors),
-
-        "constructors":
-            constructors.to_dict(
-                orient="records"
-            ),
+        "constructors": constructors.to_dict(orient="records"),
     }
 
 
@@ -242,43 +208,33 @@ def constructors_v2():
 # 9. CIRCUITS ENDPOINT
 # --------------------------------------------------
 
+
 @router.get("/circuits")
 def circuits_v2():
 
     df = get_historical_dataframe()
 
-    circuits = (
-
-        df.drop_duplicates(
-            subset=["circuit_id"],
-            keep="last",
-        )
-
+    circuits = df.drop_duplicates(
+        subset=["circuit_id"],
+        keep="last",
+    )[
         [
-            [
-                "circuit_id",
-                "circuit_name",
-                "country",
-            ]
+            "circuit_id",
+            "circuit_name",
+            "country",
         ]
-
-        .sort_values("circuit_name")
-    )
+    ].sort_values("circuit_name")
 
     return {
-
         "total": len(circuits),
-
-        "circuits":
-            circuits.to_dict(
-                orient="records"
-            ),
+        "circuits": circuits.to_dict(orient="records"),
     }
 
 
 # --------------------------------------------------
 # 10. RACE PREDICTION ENDPOINT
 # --------------------------------------------------
+
 
 @router.post("/predict-race")
 def predict_race_v2(
@@ -290,42 +246,25 @@ def predict_race_v2(
     participants = []
 
     for participant in request.participants:
-
         record = participant.model_dump()
 
         if not record["driver_name"]:
-
-            record["driver_name"] = (
-                record["driver_id"]
-            )
+            record["driver_name"] = record["driver_id"]
 
         participants.append(record)
 
     try:
-
         return engine.predict_race(
-
             participants=participants,
-
             season=request.season,
-
             round_number=request.round_number,
-
             circuit_id=request.circuit_id,
-
             hypothetical=request.hypothetical,
-
-            full_field_confirmed=(
-                request.full_field_confirmed
-            ),
+            full_field_confirmed=(request.full_field_confirmed),
         )
 
     except ValueError as error:
-
         raise HTTPException(
-
             status_code=400,
-
             detail=str(error),
-
         ) from error

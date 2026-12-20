@@ -1,10 +1,8 @@
-
 """Automated tests for artifact integrity validation."""
 
 import hashlib
 
 import pytest
-
 from src import validate_artifacts as validator
 
 
@@ -79,9 +77,7 @@ def test_modified_artifact(tmp_path, monkeypatch):
 
     original_content = b"Original artifact"
 
-    expected_hash = hashlib.sha256(
-        original_content
-    ).hexdigest()
+    expected_hash = hashlib.sha256(original_content).hexdigest()
 
     file_path = tmp_path / "artifact.txt"
     file_path.write_bytes(b"Modified artifact")
@@ -109,9 +105,7 @@ def test_dataset_checksum():
 def test_dataset_structure():
     manifest = validator.load_manifest()
 
-    validator.validate_dataset(
-        manifest["dataset"]
-    )
+    validator.validate_dataset(manifest["dataset"])
 
 
 def test_invalid_dataset_metadata():

@@ -1,17 +1,12 @@
-
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 from scipy.stats import binomtest
-
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-INPUT_PATH = (
-    BASE_DIR / "reports/pairwise_race_results.csv"
-)
+INPUT_PATH = BASE_DIR / "reports/pairwise_race_results.csv"
 
 REPORT_DIR = BASE_DIR / "reports"
 
@@ -25,6 +20,7 @@ SELECTED_MODEL = "Logistic Regression V2"
 # 1. LOAD PAIRED RACE RESULTS
 # --------------------------------------------------
 
+
 def load_results():
 
     df = pd.read_csv(INPUT_PATH)
@@ -36,14 +32,10 @@ def load_results():
     )
 
     if paired.isna().any().any():
-        raise ValueError(
-            "Missing paired race results."
-        )
+        raise ValueError("Missing paired race results.")
 
     if not paired.isin([0, 1, 2, 3]).all().all():
-        raise ValueError(
-            "Invalid podium hit values."
-        )
+        raise ValueError("Invalid podium hit values.")
 
     return paired
 
@@ -51,6 +43,7 @@ def load_results():
 # --------------------------------------------------
 # 2. PAIRED BOOTSTRAP CONFIDENCE INTERVAL
 # --------------------------------------------------
+
 
 def bootstrap_confidence_interval(differences):
 
@@ -78,6 +71,7 @@ def bootstrap_confidence_interval(differences):
 # 3. PAIRED PERMUTATION TEST
 # --------------------------------------------------
 
+
 def permutation_test(differences):
 
     rng = np.random.default_rng(RANDOM_STATE)
@@ -89,19 +83,11 @@ def permutation_test(differences):
         size=(N_ITERATIONS, len(differences)),
     )
 
-    simulated_means = (
-        random_signs * differences
-    ).mean(axis=1)
+    simulated_means = (random_signs * differences).mean(axis=1)
 
-    extreme = np.sum(
-        np.abs(simulated_means)
-        >= abs(observed) - 1e-12
-    )
+    extreme = np.sum(np.abs(simulated_means) >= abs(observed) - 1e-12)
 
-    p_value = (
-        (extreme + 1)
-        / (N_ITERATIONS + 1)
-    )
+    p_value = (extreme + 1) / (N_ITERATIONS + 1)
 
     return p_value
 
@@ -109,6 +95,7 @@ def permutation_test(differences):
 # --------------------------------------------------
 # 4. EXACT SIGN TEST
 # --------------------------------------------------
+
 
 def sign_test(differences):
 
@@ -119,7 +106,6 @@ def sign_test(differences):
     ties = int((differences == 0).sum())
 
     if wins + losses == 0:
-
         return wins, losses, ties, 1.0
 
     result = binomtest(
@@ -141,72 +127,43 @@ def sign_test(differences):
 # 5. COMPARE TWO STRATEGIES
 # --------------------------------------------------
 
+
 def compare_strategies(paired, model, reference):
 
-    differences = (
-        paired[model] - paired[reference]
-    ).to_numpy(dtype=float)
+    differences = (paired[model] - paired[reference]).to_numpy(dtype=float)
 
     mean_difference = differences.mean()
 
-    lower, upper = (
-        bootstrap_confidence_interval(
-            differences
-        )
-    )
+    lower, upper = bootstrap_confidence_interval(differences)
 
-    permutation_p = permutation_test(
-        differences
-    )
+    permutation_p = permutation_test(differences)
 
-    wins, losses, ties, sign_p = sign_test(
-        differences
-    )
+    wins, losses, ties, sign_p = sign_test(differences)
 
     return {
         "model": model,
         "reference": reference,
         "total_races": len(differences),
-
-        "model_total_hits":
-            int(paired[model].sum()),
-
-        "reference_total_hits":
-            int(paired[reference].sum()),
-
-        "additional_correct_drivers":
-            int(differences.sum()),
-
-        "average_hit_improvement":
-            mean_difference,
-
-        "precision_improvement_pp":
-            mean_difference / 3 * 100,
-
-        "ci_95_lower_pp":
-            lower / 3 * 100,
-
-        "ci_95_upper_pp":
-            upper / 3 * 100,
-
-        "permutation_p_value":
-            permutation_p,
-
-        "sign_test_p_value":
-            sign_p,
-
+        "model_total_hits": int(paired[model].sum()),
+        "reference_total_hits": int(paired[reference].sum()),
+        "additional_correct_drivers": int(differences.sum()),
+        "average_hit_improvement": mean_difference,
+        "precision_improvement_pp": mean_difference / 3 * 100,
+        "ci_95_lower_pp": lower / 3 * 100,
+        "ci_95_upper_pp": upper / 3 * 100,
+        "permutation_p_value": permutation_p,
+        "sign_test_p_value": sign_p,
         "wins": wins,
         "losses": losses,
         "ties": ties,
-
-        "permutation_p_below_0_05":
-            permutation_p < 0.05,
+        "permutation_p_below_0_05": permutation_p < 0.05,
     }
 
 
 # --------------------------------------------------
 # 6. MAIN
 # --------------------------------------------------
+
 
 def main():
 
@@ -230,7 +187,6 @@ def main():
     print(f"Permutation iterations: {N_ITERATIONS}")
 
     for reference in references:
-
         result = compare_strategies(
             paired,
             SELECTED_MODEL,
@@ -240,13 +196,10 @@ def main():
         results.append(result)
 
         print("\n" + "=" * 80)
-        print(
-            f"{SELECTED_MODEL} vs {reference}"
-        )
+        print(f"{SELECTED_MODEL} vs {reference}")
         print("=" * 80)
 
         for key, value in result.items():
-
             if isinstance(value, float):
                 print(f"{key}: {value:.6f}")
             else:
@@ -259,15 +212,9 @@ def main():
         exist_ok=True,
     )
 
-    csv_path = (
-        REPORT_DIR
-        / "statistical_validation.csv"
-    )
+    csv_path = REPORT_DIR / "statistical_validation.csv"
 
-    txt_path = (
-        REPORT_DIR
-        / "statistical_validation.txt"
-    )
+    txt_path = REPORT_DIR / "statistical_validation.txt"
 
     results_df.to_csv(
         csv_path,
@@ -284,10 +231,7 @@ def main():
         "w",
         encoding="utf-8",
     ) as file:
-
-        file.write(
-            "FINAL MODEL STATISTICAL VALIDATION\n"
-        )
+        file.write("FINAL MODEL STATISTICAL VALIDATION\n")
 
         file.write("=" * 80 + "\n")
 
@@ -306,9 +250,7 @@ def main():
     print(f"\nCSV saved: {csv_path}")
     print(f"Report saved: {txt_path}")
 
-    print(
-        "\nSTATISTICAL VALIDATION COMPLETED!"
-    )
+    print("\nSTATISTICAL VALIDATION COMPLETED!")
 
 
 if __name__ == "__main__":

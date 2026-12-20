@@ -1,7 +1,6 @@
-
-import pandas as pd
 from pathlib import Path
 
+import pandas as pd
 
 # --------------------------------------------------
 # 1. LOAD DATA
@@ -15,9 +14,7 @@ df = pd.read_csv(INPUT_PATH)
 df["race_date"] = pd.to_datetime(df["race_date"])
 
 # Sort races chronologically
-df = df.sort_values(
-    ["season", "round", "driver_id"]
-).reset_index(drop=True)
+df = df.sort_values(["season", "round", "driver_id"]).reset_index(drop=True)
 
 
 # --------------------------------------------------
@@ -47,9 +44,7 @@ df["grid_is_zero"] = (df["grid"] == 0).astype(int)
 # Use the latest qualifying stage reached:
 # Q3 if available, otherwise Q2, otherwise Q1.
 
-df["best_qualifying_time"] = df[
-    ["q1", "q2", "q3"]
-].min(axis=1)
+df["best_qualifying_time"] = df[["q1", "q2", "q3"]].min(axis=1)
 
 # --------------------------------------------------
 # 5. DRIVER HISTORICAL FEATURES
@@ -82,44 +77,27 @@ df["driver_previous_points"] = driver_groups["points"].transform(
 # First calculate one average finishing position
 # per constructor per race.
 
-constructor_races = (
-    df.groupby(
-        ["season", "round", "constructor_id"],
-        as_index=False
-    )
-    .agg(
-        constructor_race_avg_finish=("position", "mean")
-    )
+constructor_races = df.groupby(
+    ["season", "round", "constructor_id"], as_index=False
+).agg(constructor_race_avg_finish=("position", "mean"))
+
+constructor_races = constructor_races.sort_values(["season", "round"]).reset_index(
+    drop=True
 )
 
-constructor_races = constructor_races.sort_values(
-    ["season", "round"]
-).reset_index(drop=True)
+constructor_groups = constructor_races.groupby("constructor_id", sort=False)
 
-constructor_groups = constructor_races.groupby(
-    "constructor_id",
-    sort=False
-)
-
-constructor_races["constructor_avg_finish"] = (
-    constructor_groups["constructor_race_avg_finish"]
-    .transform(lambda s: s.shift(1).expanding().mean())
-)
+constructor_races["constructor_avg_finish"] = constructor_groups[
+    "constructor_race_avg_finish"
+].transform(lambda s: s.shift(1).expanding().mean())
 
 # Merge historical constructor performance back into driver rows.
 
 df = df.merge(
-    constructor_races[
-        [
-            "season",
-            "round",
-            "constructor_id",
-            "constructor_avg_finish"
-        ]
-    ],
+    constructor_races[["season", "round", "constructor_id", "constructor_avg_finish"]],
     on=["season", "round", "constructor_id"],
     how="left",
-    validate="many_to_one"
+    validate="many_to_one",
 )
 
 
@@ -135,15 +113,17 @@ print("\nDataset shape:")
 print(df.shape)
 
 print("\nNew features:")
-print([
-    "top_3",
-    "grid_is_zero",
-    "best_qualifying_time",
-    "driver_avg_finish",
-    "driver_last_3_avg",
-    "driver_previous_points",
-    "constructor_avg_finish"
-])
+print(
+    [
+        "top_3",
+        "grid_is_zero",
+        "best_qualifying_time",
+        "driver_avg_finish",
+        "driver_last_3_avg",
+        "driver_previous_points",
+        "constructor_avg_finish",
+    ]
+)
 
 print("\nTarget distribution:")
 print(df["top_3"].value_counts())
@@ -154,7 +134,7 @@ feature_columns = [
     "driver_avg_finish",
     "driver_last_3_avg",
     "driver_previous_points",
-    "constructor_avg_finish"
+    "constructor_avg_finish",
 ]
 
 print(df[feature_columns].isna().sum())

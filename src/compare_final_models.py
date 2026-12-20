@@ -1,25 +1,20 @@
-
 from pathlib import Path
 
-import joblib
 import pandas as pd
-
-from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
     average_precision_score,
     confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
-
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
 # --------------------------------------------------
 # CONFIGURATION
@@ -58,6 +53,7 @@ SELECTED_FEATURES = [
 # LOAD DATA
 # --------------------------------------------------
 
+
 def load_data():
     df = pd.read_csv(DATA_PATH)
 
@@ -94,39 +90,50 @@ def load_data():
 # MODEL PIPELINES
 # --------------------------------------------------
 
+
 def create_logistic_regression():
-    return Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("scaler", StandardScaler()),
-        ("model", LogisticRegression(
-            max_iter=2000,
-            class_weight="balanced",
-            random_state=42,
-        )),
-    ])
+    return Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="median")),
+            ("scaler", StandardScaler()),
+            (
+                "model",
+                LogisticRegression(
+                    max_iter=2000,
+                    class_weight="balanced",
+                    random_state=42,
+                ),
+            ),
+        ]
+    )
 
 
 def create_random_forest():
-    return Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("model", RandomForestClassifier(
-            n_estimators=500,
-            max_depth=None,
-            min_samples_split=4,
-            min_samples_leaf=2,
-            class_weight="balanced",
-            random_state=42,
-            n_jobs=-1,
-        )),
-    ])
+    return Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="median")),
+            (
+                "model",
+                RandomForestClassifier(
+                    n_estimators=500,
+                    max_depth=None,
+                    min_samples_split=4,
+                    min_samples_leaf=2,
+                    class_weight="balanced",
+                    random_state=42,
+                    n_jobs=-1,
+                ),
+            ),
+        ]
+    )
 
 
 # --------------------------------------------------
 # EVALUATION
 # --------------------------------------------------
 
-def evaluate_model(name, pipeline, X_train, X_test,
-                   y_train, y_test, threshold):
+
+def evaluate_model(name, pipeline, X_train, X_test, y_train, y_test, threshold):
 
     print(f"\nTraining: {name}")
 
@@ -135,27 +142,17 @@ def evaluate_model(name, pipeline, X_train, X_test,
     probabilities = pipeline.predict_proba(X_test)[:, 1]
     predictions = (probabilities >= threshold).astype(int)
 
-    tn, fp, fn, tp = confusion_matrix(
-        y_test, predictions, labels=[0, 1]
-    ).ravel()
+    tn, fp, fn, tp = confusion_matrix(y_test, predictions, labels=[0, 1]).ravel()
 
     results = {
         "model": name,
         "threshold": threshold,
         "accuracy": accuracy_score(y_test, predictions),
-        "precision": precision_score(
-            y_test, predictions, zero_division=0
-        ),
-        "recall": recall_score(
-            y_test, predictions, zero_division=0
-        ),
-        "f1": f1_score(
-            y_test, predictions, zero_division=0
-        ),
+        "precision": precision_score(y_test, predictions, zero_division=0),
+        "recall": recall_score(y_test, predictions, zero_division=0),
+        "f1": f1_score(y_test, predictions, zero_division=0),
         "roc_auc": roc_auc_score(y_test, probabilities),
-        "pr_auc": average_precision_score(
-            y_test, probabilities
-        ),
+        "pr_auc": average_precision_score(y_test, probabilities),
         "true_negatives": tn,
         "false_positives": fp,
         "false_negatives": fn,
@@ -168,6 +165,7 @@ def evaluate_model(name, pipeline, X_train, X_test,
 # --------------------------------------------------
 # MAIN
 # --------------------------------------------------
+
 
 def main():
 
@@ -189,8 +187,7 @@ def main():
     )
 
     selected_rf_threshold = float(
-        (MODEL_DIR / "selected_random_forest_threshold.txt")
-        .read_text().strip()
+        (MODEL_DIR / "selected_random_forest_threshold.txt").read_text().strip()
     )
 
     experiments = [

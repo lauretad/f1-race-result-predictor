@@ -1,9 +1,7 @@
-
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -38,6 +36,7 @@ def same_value(actual, expected):
 # 1. DATASET INTEGRITY
 # --------------------------------------------------
 
+
 def validate_structure(v1, v2):
 
     print("\n1. DATASET INTEGRITY")
@@ -59,11 +58,7 @@ def validate_structure(v1, v2):
 
     original = v1.sort_values(KEYS).reset_index(drop=True)
 
-    updated = (
-        v2[original.columns]
-        .sort_values(KEYS)
-        .reset_index(drop=True)
-    )
+    updated = v2[original.columns].sort_values(KEYS).reset_index(drop=True)
 
     pd.testing.assert_frame_equal(
         original,
@@ -83,47 +78,35 @@ def validate_structure(v1, v2):
 # 2. QUALIFYING FEATURES
 # --------------------------------------------------
 
+
 def validate_qualifying(df):
 
     print("\n2. QUALIFYING FEATURE VALIDATION")
 
     check(
-        df["qualifying_gap_to_fastest"]
-        .dropna().ge(0).all(),
+        df["qualifying_gap_to_fastest"].dropna().ge(0).all(),
         "Qualifying gaps are non-negative",
     )
 
     check(
-        df["qualifying_gap_percentage"]
-        .dropna().ge(0).all(),
+        df["qualifying_gap_percentage"].dropna().ge(0).all(),
         "Relative qualifying gaps are non-negative",
     )
 
     check(
-        df["qualifying_rank"]
-        .dropna().ge(1).all(),
+        df["qualifying_rank"].dropna().ge(1).all(),
         "Qualifying ranks start from 1",
     )
 
-    expected_missing = (
-        df["best_qualifying_time"]
-        .isna()
-        .astype(int)
-    )
+    expected_missing = df["best_qualifying_time"].isna().astype(int)
 
     check(
-        df["qualifying_missing"]
-        .eq(expected_missing).all(),
+        df["qualifying_missing"].eq(expected_missing).all(),
         "Missing qualifying indicator is correct",
     )
 
-    for (season, round_number), race in df.groupby(
-        ["season", "round"]
-    ):
-
-        valid = race.dropna(
-            subset=["best_qualifying_time"]
-        )
+    for (season, round_number), race in df.groupby(["season", "round"]):
+        valid = race.dropna(subset=["best_qualifying_time"])
 
         if valid.empty:
             continue
@@ -132,21 +115,14 @@ def validate_qualifying(df):
 
         if fastest <= 0:
             raise AssertionError(
-                f"Invalid qualifying time: "
-                f"{season}, round {round_number}"
+                f"Invalid qualifying time: {season}, round {round_number}"
             )
 
-        expected_gap = (
-            valid["best_qualifying_time"] - fastest
-        )
+        expected_gap = valid["best_qualifying_time"] - fastest
 
-        expected_percentage = (
-            expected_gap / fastest
-        ) * 100
+        expected_percentage = (expected_gap / fastest) * 100
 
-        expected_rank = valid[
-            "best_qualifying_time"
-        ].rank(method="min")
+        expected_rank = valid["best_qualifying_time"].rank(method="min")
 
         np.testing.assert_allclose(
             valid["qualifying_gap_to_fastest"],
@@ -170,6 +146,7 @@ def validate_qualifying(df):
 # 3. HISTORICAL FEATURE VALIDATION
 # --------------------------------------------------
 
+
 def validate_driver_history(df):
 
     print("\n3. DRIVER HISTORY VALIDATION")
@@ -177,49 +154,30 @@ def validate_driver_history(df):
     validated = 0
 
     for _, history in df.groupby("driver_id"):
-
-        history = history.sort_values(
-            ["season", "round"]
-        ).reset_index(drop=True)
+        history = history.sort_values(["season", "round"]).reset_index(drop=True)
 
         for i, row in history.iterrows():
-
             previous = history.iloc[:i]
 
             last_five = previous.tail(5)
 
-            current_season = previous[
-                previous["season"] == row["season"]
-            ]
+            current_season = previous[previous["season"] == row["season"]]
 
-            circuit_history = previous[
-                previous["circuit_id"] == row["circuit_id"]
-            ]
+            circuit_history = previous[previous["circuit_id"] == row["circuit_id"]]
 
             expected = {
-                "driver_last_5_avg":
-                    last_five["position"].mean(),
-
-                "driver_last_5_podium_rate":
-                    last_five["top_3"].mean(),
-
-                "driver_season_avg_finish":
-                    current_season["position"].mean(),
-
-                "driver_season_points":
-                    current_season["points"].sum(),
-
-                "driver_circuit_avg_finish":
-                    circuit_history["position"].mean(),
+                "driver_last_5_avg": last_five["position"].mean(),
+                "driver_last_5_podium_rate": last_five["top_3"].mean(),
+                "driver_season_avg_finish": current_season["position"].mean(),
+                "driver_season_points": current_season["points"].sum(),
+                "driver_circuit_avg_finish": circuit_history["position"].mean(),
             }
 
             for feature, expected_value in expected.items():
-
                 if not same_value(
                     row[feature],
                     expected_value,
                 ):
-
                     raise AssertionError(
                         f"Historical feature mismatch: "
                         f"{feature}, "
@@ -232,15 +190,13 @@ def validate_driver_history(df):
 
                 validated += 1
 
-    print(
-        f"[PASS] {validated} historical driver "
-        "feature values independently verified"
-    )
+    print(f"[PASS] {validated} historical driver feature values independently verified")
 
 
 # --------------------------------------------------
 # 4. CONSTRUCTOR HISTORY
 # --------------------------------------------------
+
 
 def validate_constructor_history(df):
 
@@ -248,10 +204,7 @@ def validate_constructor_history(df):
 
     validated = 0
 
-    for constructor, history in df.groupby(
-        "constructor_id"
-    ):
-
+    for constructor, history in df.groupby("constructor_id"):
         previous_race_averages = []
 
         race_groups = history.groupby(
@@ -260,18 +213,12 @@ def validate_constructor_history(df):
         )
 
         for (season, round_number), race in race_groups:
-
             recent = previous_race_averages[-5:]
 
-            expected = (
-                pd.Series(recent, dtype=float).mean()
-                if recent else np.nan
-            )
+            expected = pd.Series(recent, dtype=float).mean() if recent else np.nan
 
             for actual in race["constructor_last_5_avg"]:
-
                 if not same_value(actual, expected):
-
                     raise AssertionError(
                         f"Constructor feature mismatch: "
                         f"{constructor}, {season}, "
@@ -282,27 +229,22 @@ def validate_constructor_history(df):
 
             # Add the current race only after validation.
 
-            previous_race_averages.append(
-                race["position"].mean()
-            )
+            previous_race_averages.append(race["position"].mean())
 
-    print(
-        f"[PASS] {validated} constructor "
-        "feature values independently verified"
-    )
+    print(f"[PASS] {validated} constructor feature values independently verified")
 
 
 # --------------------------------------------------
 # 5. FEATURE RANGE VALIDATION
 # --------------------------------------------------
 
+
 def validate_ranges(df):
 
     print("\n5. FEATURE RANGE VALIDATION")
 
     check(
-        df["driver_last_5_podium_rate"]
-        .dropna().between(0, 1).all(),
+        df["driver_last_5_podium_rate"].dropna().between(0, 1).all(),
         "Podium rates are between 0 and 1",
     )
 
@@ -312,20 +254,17 @@ def validate_ranges(df):
     )
 
     check(
-        df["driver_last_5_avg"]
-        .dropna().ge(1).all(),
+        df["driver_last_5_avg"].dropna().ge(1).all(),
         "Driver average positions are valid",
     )
 
     check(
-        df["constructor_last_5_avg"]
-        .dropna().ge(1).all(),
+        df["constructor_last_5_avg"].dropna().ge(1).all(),
         "Constructor average positions are valid",
     )
 
     check(
-        df["driver_circuit_avg_finish"]
-        .dropna().ge(1).all(),
+        df["driver_circuit_avg_finish"].dropna().ge(1).all(),
         "Circuit average positions are valid",
     )
 
@@ -333,6 +272,7 @@ def validate_ranges(df):
 # --------------------------------------------------
 # 6. OUTLIER INSPECTION
 # --------------------------------------------------
+
 
 def inspect_outliers(df):
 
@@ -366,26 +306,20 @@ def inspect_outliers(df):
 
     print("\nRecords with qualifying gap above 10%:")
 
-    print(
-        int(
-            (df["qualifying_gap_percentage"] > 10)
-            .sum()
-        )
-    )
+    print(int((df["qualifying_gap_percentage"] > 10).sum()))
 
 
 # --------------------------------------------------
 # MAIN
 # --------------------------------------------------
 
+
 def main():
 
     v1 = pd.read_csv(V1_PATH)
     v2 = pd.read_csv(V2_PATH)
 
-    v2 = v2.sort_values(
-        KEYS
-    ).reset_index(drop=True)
+    v2 = v2.sort_values(KEYS).reset_index(drop=True)
 
     print("=" * 80)
     print("FEATURE ENGINEERING V2 VALIDATION")

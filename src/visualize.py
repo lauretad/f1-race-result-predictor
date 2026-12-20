@@ -1,9 +1,7 @@
-
 from pathlib import Path
 
-import pandas as pd
 import matplotlib.pyplot as plt
-
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed" / "f1_merged.csv"
@@ -59,10 +57,7 @@ def constructor_points(df):
 
 
 def grid_vs_finish(df):
-    valid = df[
-        (df["grid"] > 0) &
-        (df["position"] > 0)
-    ]
+    valid = df[(df["grid"] > 0) & (df["position"] > 0)]
 
     summary = valid.groupby("grid")["position"].mean()
 

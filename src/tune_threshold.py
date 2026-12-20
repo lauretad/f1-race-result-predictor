@@ -1,22 +1,18 @@
-
-import pandas as pd
-import numpy as np
-
 from pathlib import Path
 
-from sklearn.pipeline import Pipeline
+import numpy as np
+import pandas as pd
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-
 from sklearn.metrics import (
+    confusion_matrix,
+    f1_score,
     precision_recall_curve,
     precision_score,
     recall_score,
-    f1_score,
-    confusion_matrix
 )
-
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
 # --------------------------------------------------
 # 1. LOAD DATA
@@ -34,7 +30,7 @@ FEATURES = [
     "driver_last_3_avg",
     "driver_last_3_points_avg",
     "driver_previous_points",
-    "constructor_avg_finish"
+    "constructor_avg_finish",
 ]
 
 TARGET = "top_3"
@@ -56,18 +52,16 @@ y_val = validation[TARGET]
 # 2. MODEL
 # --------------------------------------------------
 
-model = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("scaler", StandardScaler()),
-    (
-        "classifier",
-        LogisticRegression(
-            max_iter=2000,
-            class_weight="balanced",
-            random_state=42
-        )
-    )
-])
+model = Pipeline(
+    [
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler()),
+        (
+            "classifier",
+            LogisticRegression(max_iter=2000, class_weight="balanced", random_state=42),
+        ),
+    ]
+)
 
 model.fit(X_train, y_train)
 
@@ -78,15 +72,9 @@ probabilities = model.predict_proba(X_val)[:, 1]
 # 3. FIND BEST THRESHOLD
 # --------------------------------------------------
 
-precision, recall, thresholds = precision_recall_curve(
-    y_val,
-    probabilities
-)
+precision, recall, thresholds = precision_recall_curve(y_val, probabilities)
 
-f1_scores = (
-    2 * precision[:-1] * recall[:-1]
-    / (precision[:-1] + recall[:-1] + 1e-10)
-)
+f1_scores = 2 * precision[:-1] * recall[:-1] / (precision[:-1] + recall[:-1] + 1e-10)
 
 best_index = np.argmax(f1_scores)
 best_threshold = thresholds[best_index]
@@ -101,19 +89,12 @@ print("THRESHOLD TUNING - VALIDATION 2025")
 print("=" * 55)
 
 for threshold in [0.30, 0.40, 0.50, best_threshold]:
-
     predictions = (probabilities >= threshold).astype(int)
 
     print(f"\nTHRESHOLD: {threshold:.4f}")
-    print("Precision:", round(
-        precision_score(y_val, predictions, zero_division=0), 4
-    ))
-    print("Recall:", round(
-        recall_score(y_val, predictions, zero_division=0), 4
-    ))
-    print("F1:", round(
-        f1_score(y_val, predictions, zero_division=0), 4
-    ))
+    print("Precision:", round(precision_score(y_val, predictions, zero_division=0), 4))
+    print("Recall:", round(recall_score(y_val, predictions, zero_division=0), 4))
+    print("F1:", round(f1_score(y_val, predictions, zero_division=0), 4))
     print("Confusion Matrix:")
     print(confusion_matrix(y_val, predictions))
 

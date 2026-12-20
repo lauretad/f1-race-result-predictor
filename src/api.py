@@ -1,4 +1,3 @@
-
 """Jolpica API client with rate limiting and automatic retries."""
 
 import time
@@ -23,9 +22,7 @@ class JolpicaClient:
         self.max_retries = max_retries
 
         self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "f1-race-result-predictor/0.2"
-        })
+        self.session.headers.update({"User-Agent": "f1-race-result-predictor/0.2"})
 
     def _get(self, url: str, params: dict) -> dict:
         """GET with rate limiting and exponential backoff."""
@@ -47,12 +44,9 @@ class JolpicaClient:
                     try:
                         wait_time = float(retry_after)
                     except (TypeError, ValueError):
-                        wait_time = min(2 ** attempt, 60)
+                        wait_time = min(2**attempt, 60)
 
-                    print(
-                        f"Rate limit reached. "
-                        f"Waiting {wait_time:.1f} seconds..."
-                    )
+                    print(f"Rate limit reached. Waiting {wait_time:.1f} seconds...")
 
                     time.sleep(wait_time)
                     continue
@@ -67,7 +61,7 @@ class JolpicaClient:
                 if attempt == self.max_retries:
                     raise
 
-                wait_time = min(2 ** attempt, 60)
+                wait_time = min(2**attempt, 60)
 
                 print(f"Request failed. Retrying in {wait_time}s...")
                 time.sleep(wait_time)
@@ -82,9 +76,7 @@ class JolpicaClient:
     ) -> list[dict[str, Any]]:
 
         if table not in {"results", "qualifying"}:
-            raise ValueError(
-                "table must be 'results' or 'qualifying'"
-            )
+            raise ValueError("table must be 'results' or 'qualifying'")
 
         rows = []
         offset = 0

@@ -1,26 +1,21 @@
-
-import pandas as pd
-import numpy as np
 import joblib
-
+import pandas as pd
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
     average_precision_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
 
 # --------------------------------------------------
 # 1. LOAD MODEL, DATA AND THRESHOLD
 # --------------------------------------------------
 
-model = joblib.load(
-    "models/logistic_regression_pipeline.joblib"
-)
+model = joblib.load("models/logistic_regression_pipeline.joblib")
 
 df = pd.read_csv("data/processed/f1_features.csv")
 
@@ -42,7 +37,7 @@ FEATURES = [
     "driver_last_3_avg",
     "driver_last_3_points_avg",
     "driver_previous_points",
-    "constructor_avg_finish"
+    "constructor_avg_finish",
 ]
 
 TARGET = "top_3"
@@ -64,9 +59,7 @@ y_test = test[TARGET]
 
 probabilities = model.predict_proba(X_test)[:, 1]
 
-predictions = (
-    probabilities >= threshold
-).astype(int)
+predictions = (probabilities >= threshold).astype(int)
 
 
 # --------------------------------------------------
@@ -75,17 +68,11 @@ predictions = (
 
 accuracy = accuracy_score(y_test, predictions)
 
-precision = precision_score(
-    y_test, predictions, zero_division=0
-)
+precision = precision_score(y_test, predictions, zero_division=0)
 
-recall = recall_score(
-    y_test, predictions, zero_division=0
-)
+recall = recall_score(y_test, predictions, zero_division=0)
 
-f1 = f1_score(
-    y_test, predictions, zero_division=0
-)
+f1 = f1_score(y_test, predictions, zero_division=0)
 
 roc_auc = roc_auc_score(y_test, probabilities)
 
@@ -115,11 +102,7 @@ print("ROC-AUC:", round(roc_auc, 4))
 print("PR-AUC:", round(pr_auc, 4))
 
 print("\nCLASSIFICATION REPORT")
-report = classification_report(
-    y_test,
-    predictions,
-    zero_division=0
-)
+report = classification_report(y_test, predictions, zero_division=0)
 print(report)
 
 print("\nCONFUSION MATRIX")
@@ -130,12 +113,7 @@ print(matrix)
 # 7. SAVE REPORT
 # --------------------------------------------------
 
-with open(
-    "reports/final_model_evaluation.txt",
-    "w",
-    encoding="utf-8"
-) as file:
-
+with open("reports/final_model_evaluation.txt", "w", encoding="utf-8") as file:
     file.write("FINAL MODEL EVALUATION - 2026\n\n")
     file.write(f"Threshold: {threshold:.4f}\n")
     file.write(f"Accuracy: {accuracy:.4f}\n")

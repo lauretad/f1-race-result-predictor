@@ -1,10 +1,8 @@
-
 from urllib.parse import quote
 
 import pandas as pd
 import requests
 import streamlit as st
-
 
 API_URL = "http://127.0.0.1:8000"
 
@@ -21,6 +19,7 @@ DEFAULT_DRIVERS = [
 # --------------------------------------------------
 # API SERVICES
 # --------------------------------------------------
+
 
 def check_api_health():
     try:
@@ -79,9 +78,7 @@ def post_prediction(endpoint, payload):
         except ValueError:
             detail = response.text
 
-        raise ValueError(
-            f"API error ({response.status_code}): {detail}"
-        )
+        raise ValueError(f"API error ({response.status_code}): {detail}")
 
     return response.json()
 
@@ -90,6 +87,7 @@ def post_prediction(endpoint, payload):
 # SINGLE DRIVER PREDICTION
 # --------------------------------------------------
 
+
 def render_single_prediction(drivers):
 
     st.header("Single Driver Prediction")
@@ -97,11 +95,7 @@ def render_single_prediction(drivers):
     driver_name = st.selectbox(
         "Select Formula 1 driver",
         options=drivers,
-        index=(
-            drivers.index("Max Verstappen")
-            if "Max Verstappen" in drivers
-            else 0
-        ),
+        index=(drivers.index("Max Verstappen") if "Max Verstappen" in drivers else 0),
         key="single_driver",
     )
 
@@ -139,7 +133,6 @@ def render_single_prediction(drivers):
     st.divider()
 
     with st.form("single_prediction_form"):
-
         col1, col2 = st.columns(2)
 
         with col1:
@@ -166,7 +159,6 @@ def render_single_prediction(drivers):
         )
 
     if submitted:
-
         payload = {
             "grid": int(grid),
             "best_qualifying_time": float(qualifying_time),
@@ -191,15 +183,13 @@ def render_single_prediction(drivers):
     saved = st.session_state.get("single_result")
 
     if saved and saved["driver"] == driver_name:
-
         result = saved["result"]
 
         st.divider()
         st.subheader("Prediction Results")
 
         st.caption(
-            f"Grid: {saved['grid']} | "
-            f"Qualifying: {saved['qualifying_time']:.2f} s"
+            f"Grid: {saved['grid']} | Qualifying: {saved['qualifying_time']:.2f} s"
         )
 
         if result["prediction"] == 1:
@@ -228,14 +218,13 @@ def render_single_prediction(drivers):
 
         st.progress(probability)
 
-        st.caption(
-            "Model prediction, not a guaranteed race result."
-        )
+        st.caption("Model prediction, not a guaranteed race result.")
 
 
 # --------------------------------------------------
 # FULL RACE PREDICTION
 # --------------------------------------------------
+
 
 def render_race_prediction(drivers):
 
@@ -249,11 +238,7 @@ def render_race_prediction(drivers):
     selected_drivers = st.multiselect(
         "Select race participants",
         options=drivers,
-        default=[
-            driver
-            for driver in DEFAULT_DRIVERS
-            if driver in drivers
-        ],
+        default=[driver for driver in DEFAULT_DRIVERS if driver in drivers],
         max_selections=30,
         key="race_drivers",
     )
@@ -267,16 +252,15 @@ def render_race_prediction(drivers):
         len(selected_drivers),
     )
 
-    participants_df = pd.DataFrame({
-        "driver_name": selected_drivers,
-        "grid": list(
-            range(1, len(selected_drivers) + 1)
-        ),
-        "best_qualifying_time": [
-            round(89.2 + i * 0.2, 3)
-            for i in range(len(selected_drivers))
-        ],
-    })
+    participants_df = pd.DataFrame(
+        {
+            "driver_name": selected_drivers,
+            "grid": list(range(1, len(selected_drivers) + 1)),
+            "best_qualifying_time": [
+                round(89.2 + i * 0.2, 3) for i in range(len(selected_drivers))
+            ],
+        }
+    )
 
     st.subheader("Race Configuration")
 
@@ -320,7 +304,6 @@ def render_race_prediction(drivers):
         use_container_width=True,
         key="predict_race_button",
     ):
-
         st.session_state.pop("race_result", None)
 
         if edited_df.isna().any().any():
@@ -343,16 +326,12 @@ def render_race_prediction(drivers):
             {
                 "driver_name": row["driver_name"],
                 "grid": int(row["grid"]),
-                "best_qualifying_time": float(
-                    row["best_qualifying_time"]
-                ),
+                "best_qualifying_time": float(row["best_qualifying_time"]),
             }
             for _, row in edited_df.iterrows()
         ]
 
-        payload = {
-            "participants": participants
-        }
+        payload = {"participants": participants}
 
         try:
             with st.spinner("Analyzing race participants..."):
@@ -363,9 +342,7 @@ def render_race_prediction(drivers):
 
             st.session_state["race_result"] = {
                 "result": result,
-                "participants": edited_df.to_dict(
-                    orient="records"
-                ),
+                "participants": edited_df.to_dict(orient="records"),
             }
 
         except (requests.exceptions.RequestException, ValueError) as error:
@@ -377,9 +354,7 @@ def render_race_prediction(drivers):
     if not saved:
         return
 
-    if saved["participants"] != edited_df.to_dict(
-        orient="records"
-    ):
+    if saved["participants"] != edited_df.to_dict(orient="records"):
         st.info("Race inputs changed. Generate a new prediction.")
         return
 
@@ -415,44 +390,29 @@ def render_race_prediction(drivers):
         podium_columns,
         result["podium_candidates"],
     ):
-
         with column:
-
             st.metric(
-                label=(
-                    f"Probability Rank "
-                    f"{driver['probability_rank']}"
-                ),
-                value=(
-                    f"{driver['top_3_probability'] * 100:.2f}%"
-                ),
+                label=(f"Probability Rank {driver['probability_rank']}"),
+                value=(f"{driver['top_3_probability'] * 100:.2f}%"),
             )
 
-            st.markdown(
-                f"**{driver['driver_name']}**"
-            )
+            st.markdown(f"**{driver['driver_name']}**")
 
-            st.caption(
-                f"Starting grid: {driver['grid']}"
-            )
+            st.caption(f"Starting grid: {driver['grid']}")
 
     # Full ranking
 
-    rankings_df = pd.DataFrame(
-        result["driver_rankings"]
-    )
+    rankings_df = pd.DataFrame(result["driver_rankings"])
 
     display_df = rankings_df.copy()
 
-    display_df["top_3_probability"] = (
-        display_df["top_3_probability"] * 100
-    )
+    display_df["top_3_probability"] = display_df["top_3_probability"] * 100
 
-    display_df["prediction"] = (
-        display_df["prediction"].map({
+    display_df["prediction"] = display_df["prediction"].map(
+        {
             1: "Top 3",
             0: "Not Top 3",
-        })
+        }
     )
 
     st.subheader("Full Driver Ranking")
@@ -484,12 +444,12 @@ def render_race_prediction(drivers):
 
     st.subheader("Top 3 Probability Comparison")
 
-    chart_df = display_df[
-        ["driver_name", "top_3_probability"]
-    ].rename(columns={
-        "driver_name": "Driver",
-        "top_3_probability": "Probability (%)",
-    })
+    chart_df = display_df[["driver_name", "top_3_probability"]].rename(
+        columns={
+            "driver_name": "Driver",
+            "top_3_probability": "Probability (%)",
+        }
+    )
 
     st.bar_chart(
         chart_df,
@@ -501,9 +461,7 @@ def render_race_prediction(drivers):
 
     # CSV export
 
-    csv_data = rankings_df.to_csv(
-        index=False
-    ).encode("utf-8-sig")
+    csv_data = rankings_df.to_csv(index=False).encode("utf-8-sig")
 
     st.download_button(
         label="Download Race Predictions (CSV)",
@@ -524,28 +482,23 @@ def render_race_prediction(drivers):
 # MAIN APPLICATION
 # --------------------------------------------------
 
+
 def main():
 
     st.set_page_config(
         page_title="F1 Race Result Predictor",
-        page_icon="\U0001F3CE",
+        page_icon="\U0001f3ce",
         layout="wide",
     )
 
-    st.title(
-        "\U0001F3CE F1 Race Result Predictor"
-    )
+    st.title("\U0001f3ce F1 Race Result Predictor")
 
     st.subheader("Machine Learning Dashboard")
 
-    st.caption(
-        "Formula 1 race analytics and machine learning predictions."
-    )
+    st.caption("Formula 1 race analytics and machine learning predictions.")
 
     if not check_api_health():
-        st.error(
-            "Cannot connect to FastAPI or the model is not loaded."
-        )
+        st.error("Cannot connect to FastAPI or the model is not loaded.")
         st.stop()
 
     st.success("Connected to FastAPI | Model loaded")
@@ -563,10 +516,12 @@ def main():
 
     st.divider()
 
-    single_tab, race_tab = st.tabs([
-        "Single Driver Prediction",
-        "Full Race Prediction",
-    ])
+    single_tab, race_tab = st.tabs(
+        [
+            "Single Driver Prediction",
+            "Full Race Prediction",
+        ]
+    )
 
     with single_tab:
         render_single_prediction(drivers)

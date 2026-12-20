@@ -1,22 +1,15 @@
-
 import json
 from pathlib import Path
 
 import joblib
 import pandas as pd
-
 from src.race_prediction import predict_race
-
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-MODEL_PATH = (
-    BASE_DIR / "models" / "final_random_forest_pipeline.joblib"
-)
+MODEL_PATH = BASE_DIR / "models" / "final_random_forest_pipeline.joblib"
 
-CONFIG_PATH = (
-    BASE_DIR / "models" / "final_model_config.json"
-)
+CONFIG_PATH = BASE_DIR / "models" / "final_model_config.json"
 
 
 def main():
@@ -83,7 +76,6 @@ def main():
     podium = results_df[results_df["podium_candidate"]]
 
     for _, row in podium.iterrows():
-
         print(
             f"Rank {row['probability_rank']}: "
             f"{row['driver_name']} | "
@@ -108,8 +100,7 @@ def main():
     )
 
     assert set(results_df["driver_name"]) == {
-        participant["driver_name"]
-        for participant in participants
+        participant["driver_name"] for participant in participants
     }
 
     print("\n" + "=" * 80)

@@ -1,8 +1,6 @@
-
 from pathlib import Path
 
 import pandas as pd
-
 
 INPUT_PATH = Path("reports/walk_forward_validation.csv")
 OUTPUT_PATH = Path("reports/walk_forward_stability.txt")
@@ -22,16 +20,12 @@ def main():
     ]
 
     # Average, standard deviation and range
-    summary = df.groupby("model")[metrics].agg(
-        ["mean", "std", "min", "max"]
-    )
+    summary = df.groupby("model")[metrics].agg(["mean", "std", "min", "max"])
 
     # Find the best model in each season by F1
-    winners = (
-        df.loc[df.groupby("test_season")["f1"].idxmax()]
-        [["test_season", "model", "f1"]]
-        .sort_values("test_season")
-    )
+    winners = df.loc[df.groupby("test_season")["f1"].idxmax()][
+        ["test_season", "model", "f1"]
+    ].sort_values("test_season")
 
     winner_counts = winners["model"].value_counts()
 

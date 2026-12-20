@@ -1,13 +1,12 @@
-
-import pandas as pd
-import matplotlib.pyplot as plt
-
 from pathlib import Path
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
+
+import matplotlib.pyplot as plt
+import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import f1_score, make_scorer
+from sklearn.pipeline import Pipeline
 
 # --------------------------------------------------
 # 1. PATHS
@@ -31,7 +30,7 @@ FEATURES = [
     "driver_last_3_avg",
     "driver_last_3_points_avg",
     "driver_previous_points",
-    "constructor_avg_finish"
+    "constructor_avg_finish",
 ]
 
 TARGET = "top_3"
@@ -62,18 +61,23 @@ print(f"Validation records: {len(X_val)}")
 # 4. TRAIN RANDOM FOREST
 # --------------------------------------------------
 
-model = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("classifier", RandomForestClassifier(
-        n_estimators=500,
-        max_depth=None,
-        min_samples_split=4,
-        min_samples_leaf=2,
-        class_weight="balanced",
-        random_state=42,
-        n_jobs=-1
-    ))
-])
+model = Pipeline(
+    [
+        ("imputer", SimpleImputer(strategy="median")),
+        (
+            "classifier",
+            RandomForestClassifier(
+                n_estimators=500,
+                max_depth=None,
+                min_samples_split=4,
+                min_samples_leaf=2,
+                class_weight="balanced",
+                random_state=42,
+                n_jobs=-1,
+            ),
+        ),
+    ]
+)
 
 print("\nTraining model...")
 
@@ -104,17 +108,16 @@ result = permutation_importance(
     scoring=make_scorer(f1_score),
     n_repeats=20,
     random_state=42,
-    n_jobs=-1
+    n_jobs=-1,
 )
 
-importance_df = pd.DataFrame({
-    "feature": FEATURES,
-    "importance_mean": result.importances_mean,
-    "importance_std": result.importances_std
-}).sort_values(
-    "importance_mean",
-    ascending=False
-)
+importance_df = pd.DataFrame(
+    {
+        "feature": FEATURES,
+        "importance_mean": result.importances_mean,
+        "importance_std": result.importances_std,
+    }
+).sort_values("importance_mean", ascending=False)
 
 print("\nPERMUTATION IMPORTANCE")
 print(importance_df.to_string(index=False))
@@ -137,18 +140,11 @@ with open(REPORT_PATH, "w", encoding="utf-8") as file:
 # 8. VISUALIZATION
 # --------------------------------------------------
 
-plot_df = importance_df.sort_values(
-    "importance_mean",
-    ascending=True
-)
+plot_df = importance_df.sort_values("importance_mean", ascending=True)
 
 plt.figure(figsize=(10, 7))
 
-plt.barh(
-    plot_df["feature"],
-    plot_df["importance_mean"],
-    xerr=plot_df["importance_std"]
-)
+plt.barh(plot_df["feature"], plot_df["importance_mean"], xerr=plot_df["importance_std"])
 
 plt.axvline(0, linestyle="--", linewidth=1)
 

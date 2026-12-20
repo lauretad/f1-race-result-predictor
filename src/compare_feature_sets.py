@@ -1,18 +1,17 @@
+from pathlib import Path
 
 import pandas as pd
-
-from pathlib import Path
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
     accuracy_score,
+    average_precision_score,
+    f1_score,
     precision_score,
     recall_score,
-    f1_score,
-    average_precision_score,
-    roc_auc_score
+    roc_auc_score,
 )
+from sklearn.pipeline import Pipeline
 
 DATA_PATH = Path("data/processed/f1_features.csv")
 
@@ -26,12 +25,10 @@ ALL_FEATURES = [
     "driver_last_3_avg",
     "driver_last_3_points_avg",
     "driver_previous_points",
-    "constructor_avg_finish"
+    "constructor_avg_finish",
 ]
 
-GRID_ONLY = [
-    "grid"
-]
+GRID_ONLY = ["grid"]
 
 SELECTED_FEATURES = [
     "grid",
@@ -39,7 +36,7 @@ SELECTED_FEATURES = [
     "driver_avg_finish",
     "driver_last_3_avg",
     "driver_last_3_points_avg",
-    "driver_previous_points"
+    "driver_previous_points",
 ]
 
 TARGET = "top_3"
@@ -55,7 +52,7 @@ y_val = val_df[TARGET]
 feature_sets = {
     "Model A - All features": ALL_FEATURES,
     "Model B - Grid only": GRID_ONLY,
-    "Model C - Selected features": SELECTED_FEATURES
+    "Model C - Selected features": SELECTED_FEATURES,
 }
 
 results = []
@@ -68,23 +65,27 @@ print(f"Training records: {len(train_df)}")
 print(f"Validation records: {len(val_df)}")
 
 for model_name, features in feature_sets.items():
-
     print(f"\nTraining {model_name}...")
 
     X_train = train_df[features]
     X_val = val_df[features]
 
-    model = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("classifier", RandomForestClassifier(
-            n_estimators=500,
-            min_samples_split=4,
-            min_samples_leaf=2,
-            class_weight="balanced",
-            random_state=42,
-            n_jobs=-1
-        ))
-    ])
+    model = Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="median")),
+            (
+                "classifier",
+                RandomForestClassifier(
+                    n_estimators=500,
+                    min_samples_split=4,
+                    min_samples_leaf=2,
+                    class_weight="balanced",
+                    random_state=42,
+                    n_jobs=-1,
+                ),
+            ),
+        ]
+    )
 
     model.fit(X_train, y_train)
 
@@ -99,7 +100,7 @@ for model_name, features in feature_sets.items():
         "recall": recall_score(y_val, y_pred, zero_division=0),
         "f1": f1_score(y_val, y_pred, zero_division=0),
         "roc_auc": roc_auc_score(y_val, y_prob),
-        "pr_auc": average_precision_score(y_val, y_prob)
+        "pr_auc": average_precision_score(y_val, y_prob),
     }
 
     results.append(metrics)
@@ -118,15 +119,9 @@ print(results_df.round(4).to_string(index=False))
 report_path = Path("reports/feature_set_comparison.txt")
 report_path.parent.mkdir(parents=True, exist_ok=True)
 
-results_df.to_csv(
-    "reports/feature_set_comparison.csv",
-    index=False
-)
+results_df.to_csv("reports/feature_set_comparison.csv", index=False)
 
-results_df.to_string(
-    report_path,
-    index=False
-)
+results_df.to_string(report_path, index=False)
 
 print("\nReports saved:")
 print("reports/feature_set_comparison.csv")

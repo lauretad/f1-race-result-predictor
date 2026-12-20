@@ -1,28 +1,22 @@
-
 from pathlib import Path
 
 import pandas as pd
-
-from src.pairwise_ranker import PairwiseRanker
 
 from src.compare_feature_sets_v2 import (
     FEATURE_SETS,
     evaluate_rankings,
     summarize,
 )
-
+from src.pairwise_ranker import PairwiseRanker
 from src.walk_forward_validation import (
+    TARGET,
     create_logistic_regression,
     create_random_forest,
-    TARGET,
 )
-
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DATA_PATH = (
-    BASE_DIR / "data/processed/f1_features_v2.csv"
-)
+DATA_PATH = BASE_DIR / "data/processed/f1_features_v2.csv"
 
 REPORT_DIR = BASE_DIR / "reports"
 
@@ -42,20 +36,12 @@ def main():
     print("=" * 80)
 
     for test_season in TEST_SEASONS:
+        train = df[df["season"] < test_season].copy()
 
-        train = df[
-            df["season"] < test_season
-        ].copy()
-
-        test = df[
-            df["season"] == test_season
-        ].copy()
+        test = df[df["season"] == test_season].copy()
 
         if train.empty or test.empty:
-
-            raise ValueError(
-                f"Missing data for {test_season}"
-            )
+            raise ValueError(f"Missing data for {test_season}")
 
         print("\n" + "=" * 80)
         print(f"TEST SEASON: {test_season}")
@@ -70,18 +56,18 @@ def main():
         # GRID BASELINE
         # ------------------------------------------
 
-        baseline_scores = (
-            -test["grid"].where(
-                test["grid"] > 0,
-                float("inf"),
-            )
+        baseline_scores = -test["grid"].where(
+            test["grid"] > 0,
+            float("inf"),
         )
 
-        strategies.append((
-            "Grid Baseline",
-            baseline_scores,
-            1,
-        ))
+        strategies.append(
+            (
+                "Grid Baseline",
+                baseline_scores,
+                1,
+            )
+        )
 
         # ------------------------------------------
         # LOGISTIC REGRESSION
@@ -94,13 +80,13 @@ def main():
             train[TARGET],
         )
 
-        strategies.append((
-            "Logistic Regression V2",
-            logistic.predict_proba(
-                test[FEATURES]
-            )[:, 1],
-            len(FEATURES),
-        ))
+        strategies.append(
+            (
+                "Logistic Regression V2",
+                logistic.predict_proba(test[FEATURES])[:, 1],
+                len(FEATURES),
+            )
+        )
 
         # ------------------------------------------
         # RANDOM FOREST
@@ -113,13 +99,13 @@ def main():
             train[TARGET],
         )
 
-        strategies.append((
-            "Random Forest V2",
-            forest.predict_proba(
-                test[FEATURES]
-            )[:, 1],
-            len(FEATURES),
-        ))
+        strategies.append(
+            (
+                "Random Forest V2",
+                forest.predict_proba(test[FEATURES])[:, 1],
+                len(FEATURES),
+            )
+        )
 
         # ------------------------------------------
         # PAIRWISE RANKER
@@ -129,23 +115,21 @@ def main():
 
         ranker.fit(train)
 
-        print(
-            f"Training pairs: "
-            f"{ranker.training_pairs}"
-        )
+        print(f"Training pairs: {ranker.training_pairs}")
 
-        strategies.append((
-            "Pairwise Ranker V2",
-            ranker.predict_scores(test),
-            len(FEATURES),
-        ))
+        strategies.append(
+            (
+                "Pairwise Ranker V2",
+                ranker.predict_scores(test),
+                len(FEATURES),
+            )
+        )
 
         # ------------------------------------------
         # RACE-LEVEL EVALUATION
         # ------------------------------------------
 
         for name, scores, feature_count in strategies:
-
             scored = test.copy()
 
             scored["ranking_score"] = scores
@@ -158,23 +142,13 @@ def main():
 
             results.extend(race_results)
 
-            race_df = pd.DataFrame(
-                race_results
-            )
+            race_df = pd.DataFrame(race_results)
 
-            precision = race_df[
-                "precision_at_3"
-            ].mean()
+            precision = race_df["precision_at_3"].mean()
 
-            exact_match = race_df[
-                "exact_podium_match"
-            ].mean()
+            exact_match = race_df["exact_podium_match"].mean()
 
-            print(
-                f"{name}: "
-                f"Precision@3={precision:.4f}, "
-                f"Exact Match={exact_match:.4f}"
-            )
+            print(f"{name}: Precision@3={precision:.4f}, Exact Match={exact_match:.4f}")
 
     # ----------------------------------------------
     # PERFORMANCE SUMMARY
@@ -198,13 +172,11 @@ def main():
     ].iloc[0]
 
     overall["improvement_vs_baseline_pp"] = (
-        overall["precision_at_3"]
-        - baseline_precision
+        overall["precision_at_3"] - baseline_precision
     ) * 100
 
     stability = (
-        seasonal.groupby("strategy")
-        ["precision_at_3"]
+        seasonal.groupby("strategy")["precision_at_3"]
         .agg(["mean", "std", "min", "max"])
         .reset_index()
         .sort_values("mean", ascending=False)
@@ -227,29 +199,25 @@ def main():
         "Random Forest V2",
         "Pairwise Ranker V2",
     ]:
-
         for reference in [
             "Grid Baseline",
             "Logistic Regression V2",
         ]:
-
             if strategy == reference:
                 continue
 
-            difference = (
-                paired[strategy]
-                - paired[reference]
-            )
+            difference = paired[strategy] - paired[reference]
 
-            comparisons.append({
-                "strategy": strategy,
-                "reference": reference,
-                "wins": int((difference > 0).sum()),
-                "losses": int((difference < 0).sum()),
-                "ties": int((difference == 0).sum()),
-                "average_hit_improvement":
-                    difference.mean(),
-            })
+            comparisons.append(
+                {
+                    "strategy": strategy,
+                    "reference": reference,
+                    "wins": int((difference > 0).sum()),
+                    "losses": int((difference < 0).sum()),
+                    "ties": int((difference == 0).sum()),
+                    "average_hit_improvement": difference.mean(),
+                }
+            )
 
     comparison_df = pd.DataFrame(comparisons)
 
@@ -295,9 +263,7 @@ def main():
         index=False,
     )
 
-    hit_distribution.to_csv(
-        REPORT_DIR / "pairwise_hit_distribution.csv"
-    )
+    hit_distribution.to_csv(REPORT_DIR / "pairwise_hit_distribution.csv")
 
     sections = {
         "OVERALL PERFORMANCE": overall,
@@ -307,22 +273,16 @@ def main():
         "PODIUM HIT DISTRIBUTION": hit_distribution,
     }
 
-    report_path = (
-        REPORT_DIR / "pairwise_evaluation.txt"
-    )
+    report_path = REPORT_DIR / "pairwise_evaluation.txt"
 
     with open(
         report_path,
         "w",
         encoding="utf-8",
     ) as file:
-
         for title, table in sections.items():
-
             formatted = table.to_string(
-                index=(
-                    title == "PODIUM HIT DISTRIBUTION"
-                ),
+                index=(title == "PODIUM HIT DISTRIBUTION"),
                 float_format=lambda x: f"{x:.4f}",
             )
 

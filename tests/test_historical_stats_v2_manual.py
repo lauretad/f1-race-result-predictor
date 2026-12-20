@@ -1,16 +1,14 @@
-
 import math
 
 from src.historical_stats_v2 import (
-    HistoricalStatsEngine,
     HISTORICAL_FEATURES,
+    HistoricalStatsEngine,
 )
 
 
 def print_features(features):
 
     for name, value in features.items():
-
         print(f"{name:30} {value:.6f}")
 
 
@@ -27,7 +25,6 @@ def main():
     metadata = engine.get_metadata()
 
     for key, value in metadata.items():
-
         print(f"{key}: {value}")
 
     # ----------------------------------------------
@@ -46,23 +43,13 @@ def main():
 
     print_features(future_features)
 
-    assert list(future_features) == (
-        HISTORICAL_FEATURES
-    )
+    assert list(future_features) == (HISTORICAL_FEATURES)
 
-    assert future_features[
-        "driver_season_points"
-    ] == 0
+    assert future_features["driver_season_points"] == 0
 
-    assert math.isnan(
-        future_features[
-            "driver_season_avg_finish"
-        ]
-    )
+    assert math.isnan(future_features["driver_season_avg_finish"])
 
-    assert math.isfinite(
-        future_features["driver_avg_finish"]
-    )
+    assert math.isfinite(future_features["driver_avg_finish"])
 
     print("[PASS] Future season features")
 
@@ -89,17 +76,10 @@ def main():
 
     assert (
         (history["season"] < 2026)
-        |
-        (
-            (history["season"] == 2026)
-            &
-            (history["round"] < 5)
-        )
+        | ((history["season"] == 2026) & (history["round"] < 5))
     ).all()
 
-    print(
-        "[PASS] Current and future races excluded"
-    )
+    print("[PASS] Current and future races excluded")
 
     # ----------------------------------------------
     # TEST 3: NEW DRIVER
@@ -117,39 +97,19 @@ def main():
 
     print_features(rookie_features)
 
-    assert math.isnan(
-        rookie_features["driver_avg_finish"]
-    )
+    assert math.isnan(rookie_features["driver_avg_finish"])
 
-    assert math.isnan(
-        rookie_features["driver_last_3_avg"]
-    )
+    assert math.isnan(rookie_features["driver_last_3_avg"])
 
-    assert math.isnan(
-        rookie_features["driver_last_5_avg"]
-    )
+    assert math.isnan(rookie_features["driver_last_5_avg"])
 
-    assert math.isnan(
-        rookie_features[
-            "driver_last_5_podium_rate"
-        ]
-    )
+    assert math.isnan(rookie_features["driver_last_5_podium_rate"])
 
-    assert math.isnan(
-        rookie_features[
-            "driver_circuit_avg_finish"
-        ]
-    )
+    assert math.isnan(rookie_features["driver_circuit_avg_finish"])
 
-    assert rookie_features[
-        "driver_season_points"
-    ] == 0
+    assert rookie_features["driver_season_points"] == 0
 
-    assert math.isfinite(
-        rookie_features[
-            "constructor_last_5_avg"
-        ]
-    )
+    assert math.isfinite(rookie_features["constructor_last_5_avg"])
 
     print("[PASS] Rookie driver handled correctly")
 
@@ -170,13 +130,10 @@ def main():
     print_features(first_race_features)
 
     for name, value in first_race_features.items():
-
         if name == "driver_season_points":
-
             assert value == 0
 
         else:
-
             assert math.isnan(value)
 
     print("[PASS] Empty history handled correctly")

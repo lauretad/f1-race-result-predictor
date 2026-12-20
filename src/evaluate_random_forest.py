@@ -1,21 +1,20 @@
-
-import pandas as pd
-import joblib
-
 from pathlib import Path
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
+
+import joblib
+import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
     average_precision_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
+from sklearn.pipeline import Pipeline
 
 DATA_PATH = Path("data/processed/f1_features.csv")
 THRESHOLD_PATH = Path("models/random_forest_threshold.txt")
@@ -32,7 +31,7 @@ FEATURES = [
     "driver_last_3_avg",
     "driver_last_3_points_avg",
     "driver_previous_points",
-    "constructor_avg_finish"
+    "constructor_avg_finish",
 ]
 
 TARGET = "top_3"
@@ -49,9 +48,7 @@ y_train = train_df[TARGET]
 X_test = test_df[FEATURES]
 y_test = test_df[TARGET]
 
-threshold = float(
-    THRESHOLD_PATH.read_text(encoding="utf-8").strip()
-)
+threshold = float(THRESHOLD_PATH.read_text(encoding="utf-8").strip())
 
 print("=" * 60)
 print("FINAL RANDOM FOREST EVALUATION - SEASON 2026")
@@ -63,18 +60,23 @@ print(f"Test records: {len(X_test)}")
 print(f"Actual Top 3 records: {y_test.sum()}")
 
 # 2. Build pipeline
-model = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("classifier", RandomForestClassifier(
-        n_estimators=500,
-        max_depth=None,
-        min_samples_split=4,
-        min_samples_leaf=2,
-        class_weight="balanced",
-        random_state=42,
-        n_jobs=-1
-    ))
-])
+model = Pipeline(
+    [
+        ("imputer", SimpleImputer(strategy="median")),
+        (
+            "classifier",
+            RandomForestClassifier(
+                n_estimators=500,
+                max_depth=None,
+                min_samples_split=4,
+                min_samples_leaf=2,
+                class_weight="balanced",
+                random_state=42,
+                n_jobs=-1,
+            ),
+        ),
+    ]
+)
 
 # 3. Train on 2018-2025
 print("\nTraining final model...")
@@ -87,7 +89,6 @@ y_prob = model.predict_proba(X_test)[:, 1]
 results = []
 
 for current_threshold in [0.50, threshold]:
-
     y_pred = (y_prob >= current_threshold).astype(int)
 
     accuracy = accuracy_score(y_test, y_pred)
@@ -99,17 +100,19 @@ for current_threshold in [0.50, threshold]:
 
     cm = confusion_matrix(y_test, y_pred)
 
-    results.append({
-        "threshold": current_threshold,
-        "accuracy": accuracy,
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
-        "roc_auc": roc_auc,
-        "pr_auc": pr_auc,
-        "confusion_matrix": cm,
-        "predictions": y_pred
-    })
+    results.append(
+        {
+            "threshold": current_threshold,
+            "accuracy": accuracy,
+            "precision": precision,
+            "recall": recall,
+            "f1": f1,
+            "roc_auc": roc_auc,
+            "pr_auc": pr_auc,
+            "confusion_matrix": cm,
+            "predictions": y_pred,
+        }
+    )
 
     print("\n" + "-" * 50)
     print(f"THRESHOLD: {current_threshold:.4f}")
@@ -123,9 +126,7 @@ for current_threshold in [0.50, threshold]:
     print(f"PR-AUC:    {pr_auc:.4f}")
 
     print("\nClassification Report")
-    print(classification_report(
-        y_test, y_pred, zero_division=0
-    ))
+    print(classification_report(y_test, y_pred, zero_division=0))
 
     print("Confusion Matrix")
     print(cm)
@@ -137,22 +138,14 @@ joblib.dump(model, MODEL_PATH)
 REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 with open(REPORT_PATH, "w", encoding="utf-8") as file:
-
     file.write("FINAL RANDOM FOREST EVALUATION - 2026\n")
     file.write("=" * 50 + "\n")
 
     for result in results:
-        file.write(
-            f"\nTHRESHOLD: {result['threshold']:.4f}\n"
-        )
+        file.write(f"\nTHRESHOLD: {result['threshold']:.4f}\n")
 
-        for metric in [
-            "accuracy", "precision", "recall",
-            "f1", "roc_auc", "pr_auc"
-        ]:
-            file.write(
-                f"{metric}: {result[metric]:.4f}\n"
-            )
+        for metric in ["accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc"]:
+            file.write(f"{metric}: {result[metric]:.4f}\n")
 
         file.write("\nConfusion Matrix:\n")
         file.write(str(result["confusion_matrix"]))

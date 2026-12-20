@@ -1,4 +1,5 @@
 """Download race and qualifying data from Jolpica and save normalized CSVs."""
+
 from __future__ import annotations
 
 import argparse
@@ -9,12 +10,13 @@ import pandas as pd
 
 from src.api import JolpicaClient
 
-
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 
 
-def flatten_races(races: list[dict[str, Any]], season: int, result_key: str) -> list[dict[str, Any]]:
+def flatten_races(
+    races: list[dict[str, Any]], season: int, result_key: str
+) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
 
     for race in races:
@@ -23,31 +25,35 @@ def flatten_races(races: list[dict[str, Any]], season: int, result_key: str) -> 
         for item in race.get(result_key, []):
             driver = item.get("Driver", {})
             constructor = item.get("Constructor", {})
-            records.append({
-                "season": int(race.get("season", season)),
-                "round": int(race.get("round", 0)),
-                "race_name": race.get("raceName"),
-                "race_date": race.get("date"),
-                "circuit_id": circuit.get("circuitId"),
-                "circuit_name": circuit.get("circuitName"),
-                "country": location.get("country"),
-                "driver_id": driver.get("driverId"),
-                "driver_code": driver.get("code"),
-                "driver_name": " ".join(
-                    x for x in [driver.get("givenName"), driver.get("familyName")] if x
-                ),
-                "constructor_id": constructor.get("constructorId"),
-                "constructor_name": constructor.get("name"),
-                "position": item.get("position"),
-                "grid": item.get("grid"),
-                "points": item.get("points"),
-                "status": item.get("status"),
-                "laps": item.get("laps"),
-                "fastest_lap_rank": (item.get("FastestLap") or {}).get("rank"),
-                "q1": item.get("Q1"),
-                "q2": item.get("Q2"),
-                "q3": item.get("Q3"),
-            })
+            records.append(
+                {
+                    "season": int(race.get("season", season)),
+                    "round": int(race.get("round", 0)),
+                    "race_name": race.get("raceName"),
+                    "race_date": race.get("date"),
+                    "circuit_id": circuit.get("circuitId"),
+                    "circuit_name": circuit.get("circuitName"),
+                    "country": location.get("country"),
+                    "driver_id": driver.get("driverId"),
+                    "driver_code": driver.get("code"),
+                    "driver_name": " ".join(
+                        x
+                        for x in [driver.get("givenName"), driver.get("familyName")]
+                        if x
+                    ),
+                    "constructor_id": constructor.get("constructorId"),
+                    "constructor_name": constructor.get("name"),
+                    "position": item.get("position"),
+                    "grid": item.get("grid"),
+                    "points": item.get("points"),
+                    "status": item.get("status"),
+                    "laps": item.get("laps"),
+                    "fastest_lap_rank": (item.get("FastestLap") or {}).get("rank"),
+                    "q1": item.get("Q1"),
+                    "q2": item.get("Q2"),
+                    "q3": item.get("Q3"),
+                }
+            )
     return records
 
 
@@ -62,7 +68,9 @@ def download(start_year: int, end_year: int) -> None:
         try:
             races = client.get_season_table(season, "results")
             result_rows.extend(flatten_races(races, season, "Results"))
-            print(f"  race-result records: {sum(len(r.get('Results', [])) for r in races)}")
+            print(
+                f"  race-result records: {sum(len(r.get('Results', [])) for r in races)}"
+            )
         except Exception as exc:
             print(f"  WARNING: results for {season} could not be downloaded: {exc}")
 
@@ -70,7 +78,9 @@ def download(start_year: int, end_year: int) -> None:
         try:
             races = client.get_season_table(season, "qualifying")
             qualifying_rows.extend(flatten_races(races, season, "QualifyingResults"))
-            print(f"  qualifying records: {sum(len(r.get('QualifyingResults', [])) for r in races)}")
+            print(
+                f"  qualifying records: {sum(len(r.get('QualifyingResults', [])) for r in races)}"
+            )
         except Exception as exc:
             print(f"  WARNING: qualifying for {season} could not be downloaded: {exc}")
 
@@ -89,7 +99,9 @@ def download(start_year: int, end_year: int) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Download historical F1 data from Jolpica.")
+    parser = argparse.ArgumentParser(
+        description="Download historical F1 data from Jolpica."
+    )
     parser.add_argument("--start-year", type=int, default=2018)
     parser.add_argument("--end-year", type=int, default=2026)
     args = parser.parse_args()

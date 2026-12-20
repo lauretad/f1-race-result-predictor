@@ -1,14 +1,11 @@
-
-from pathlib import Path
 import json
+from pathlib import Path
 
 import joblib
 import pandas as pd
-
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
-
 
 DATA_PATH = Path("data/processed/f1_features.csv")
 MODEL_DIR = Path("models")
@@ -41,18 +38,23 @@ def main():
     print(f"Positive records: {int(y.sum())}")
     print(f"Negative records: {int((y == 0).sum())}")
 
-    pipeline = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("model", RandomForestClassifier(
-            n_estimators=500,
-            max_depth=None,
-            min_samples_split=4,
-            min_samples_leaf=2,
-            class_weight="balanced",
-            random_state=42,
-            n_jobs=-1,
-        )),
-    ])
+    pipeline = Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="median")),
+            (
+                "model",
+                RandomForestClassifier(
+                    n_estimators=500,
+                    max_depth=None,
+                    min_samples_split=4,
+                    min_samples_leaf=2,
+                    class_weight="balanced",
+                    random_state=42,
+                    n_jobs=-1,
+                ),
+            ),
+        ]
+    )
 
     print("\nTraining final model on all available data...")
 
@@ -71,9 +73,7 @@ def main():
         "target": TARGET,
         "decision_threshold": THRESHOLD,
         "training_records": len(df),
-        "training_seasons": sorted(
-            df["season"].dropna().astype(int).unique().tolist()
-        ),
+        "training_seasons": sorted(df["season"].dropna().astype(int).unique().tolist()),
         "random_state": 42,
         "n_estimators": 500,
         "min_samples_split": 4,

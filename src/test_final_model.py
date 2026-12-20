@@ -1,10 +1,8 @@
-
-from pathlib import Path
 import json
+from pathlib import Path
 
 import joblib
 import pandas as pd
-
 
 MODEL_PATH = Path("models/final_random_forest_pipeline.joblib")
 CONFIG_PATH = Path("models/final_model_config.json")
@@ -34,15 +32,10 @@ def main():
     # 3. Load data and validate features
     df = pd.read_csv(DATA_PATH)
 
-    missing_features = [
-        feature for feature in features
-        if feature not in df.columns
-    ]
+    missing_features = [feature for feature in features if feature not in df.columns]
 
     if missing_features:
-        raise ValueError(
-            f"Missing features: {missing_features}"
-        )
+        raise ValueError(f"Missing features: {missing_features}")
 
     # Use 2026 records only for a technical smoke test.
     # These records were already used during final training.
@@ -59,13 +52,15 @@ def main():
     assert probabilities.min() >= 0
     assert probabilities.max() <= 1
 
-    results = pd.DataFrame({
-        "race": sample["race_name"].values,
-        "driver": sample["driver_name"].values,
-        "grid": sample["grid"].values,
-        "top_3_probability": probabilities,
-        "predicted_top_3": predictions,
-    })
+    results = pd.DataFrame(
+        {
+            "race": sample["race_name"].values,
+            "driver": sample["driver_name"].values,
+            "grid": sample["grid"].values,
+            "top_3_probability": probabilities,
+            "predicted_top_3": predictions,
+        }
+    )
 
     results = results.sort_values(
         "top_3_probability",
@@ -77,10 +72,7 @@ def main():
     print(f"Records tested: {len(results)}")
     print(f"Predicted Top 3: {predictions.sum()}")
     print(f"Predicted Not Top 3: {(predictions == 0).sum()}")
-    print(
-        f"Average probability: "
-        f"{probabilities.mean():.4f}"
-    )
+    print(f"Average probability: {probabilities.mean():.4f}")
 
     print("\nTOP 10 PREDICTIONS")
     print("-" * 65)
@@ -88,15 +80,11 @@ def main():
     print(
         results.head(10).to_string(
             index=False,
-            formatters={
-                "top_3_probability": lambda x: f"{x:.2%}"
-            },
+            formatters={"top_3_probability": lambda x: f"{x:.2%}"},
         )
     )
 
-    output_path = Path(
-        "reports/final_model_smoke_test.csv"
-    )
+    output_path = Path("reports/final_model_smoke_test.csv")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     results.to_csv(output_path, index=False)
 

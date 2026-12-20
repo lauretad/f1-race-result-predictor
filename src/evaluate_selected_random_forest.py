@@ -1,21 +1,20 @@
-
-import pandas as pd
-import joblib
-
 from pathlib import Path
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
+
+import joblib
+import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
     average_precision_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
+from sklearn.pipeline import Pipeline
 
 DATA_PATH = Path("data/processed/f1_features.csv")
 MODEL_PATH = Path("models/selected_random_forest_pipeline.joblib")
@@ -28,7 +27,7 @@ FEATURES = [
     "driver_avg_finish",
     "driver_last_3_avg",
     "driver_last_3_points_avg",
-    "driver_previous_points"
+    "driver_previous_points",
 ]
 
 TARGET = "top_3"
@@ -46,9 +45,7 @@ X_test = test_df[FEATURES]
 y_test = test_df[TARGET]
 
 # 2. Load selected threshold
-threshold = float(
-    THRESHOLD_PATH.read_text(encoding="utf-8").strip()
-)
+threshold = float(THRESHOLD_PATH.read_text(encoding="utf-8").strip())
 
 print("=" * 60)
 print("FINAL SELECTED RANDOM FOREST - SEASON 2026")
@@ -60,17 +57,22 @@ print(f"Test records: {len(X_test)}")
 print(f"Actual Top 3 records: {y_test.sum()}")
 
 # 3. Build final model
-model = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("classifier", RandomForestClassifier(
-        n_estimators=500,
-        min_samples_split=4,
-        min_samples_leaf=2,
-        class_weight="balanced",
-        random_state=42,
-        n_jobs=-1
-    ))
-])
+model = Pipeline(
+    [
+        ("imputer", SimpleImputer(strategy="median")),
+        (
+            "classifier",
+            RandomForestClassifier(
+                n_estimators=500,
+                min_samples_split=4,
+                min_samples_leaf=2,
+                class_weight="balanced",
+                random_state=42,
+                n_jobs=-1,
+            ),
+        ),
+    ]
+)
 
 # 4. Train final model
 print("\nTraining final model...")
@@ -84,7 +86,6 @@ thresholds = [0.50, threshold]
 report_lines = []
 
 for current_threshold in thresholds:
-
     y_pred = (y_prob >= current_threshold).astype(int)
 
     accuracy = accuracy_score(y_test, y_pred)

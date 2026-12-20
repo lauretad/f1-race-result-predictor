@@ -1,20 +1,16 @@
-
 from pathlib import Path
 
 import pandas as pd
 
 from src.walk_forward_validation import (
-    create_random_forest,
     SELECTED_FEATURES,
     TARGET,
+    create_random_forest,
 )
-
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DATA_PATH = (
-    BASE_DIR / "data" / "processed" / "f1_features.csv"
-)
+DATA_PATH = BASE_DIR / "data" / "processed" / "f1_features.csv"
 
 REPORT_DIR = BASE_DIR / "reports"
 
@@ -24,6 +20,7 @@ TEST_SEASONS = range(2022, 2027)
 # --------------------------------------------------
 # RACE-LEVEL METRICS
 # --------------------------------------------------
+
 
 def calculate_race_metrics(actual, predicted):
 
@@ -46,24 +43,19 @@ def calculate_race_metrics(actual, predicted):
 # EVALUATE INDIVIDUAL RACE
 # --------------------------------------------------
 
+
 def evaluate_race(race_df):
 
-    actual_podium = (
-        race_df.loc[
-            race_df[TARGET] == 1,
-            "driver_id",
-        ].tolist()
-    )
+    actual_podium = race_df.loc[
+        race_df[TARGET] == 1,
+        "driver_id",
+    ].tolist()
 
     if len(actual_podium) != 3:
-        raise ValueError(
-            "Race must contain exactly 3 actual podium drivers."
-        )
+        raise ValueError("Race must contain exactly 3 actual podium drivers.")
 
     if race_df["driver_id"].duplicated().any():
-        raise ValueError(
-            "Duplicate drivers found in race."
-        )
+        raise ValueError("Duplicate drivers found in race.")
 
     # Machine Learning ranking
 
@@ -72,20 +64,16 @@ def evaluate_race(race_df):
         ascending=[False, True],
     )
 
-    model_podium = (
-        model_ranking.head(3)["driver_id"].tolist()
-    )
+    model_podium = model_ranking.head(3)["driver_id"].tolist()
 
     # Starting grid baseline
     # Grid 0 represents a non-standard starting position.
 
     grid_ranking = race_df.copy()
 
-    grid_ranking["baseline_grid"] = (
-        grid_ranking["grid"].where(
-            grid_ranking["grid"] > 0,
-            float("inf"),
-        )
+    grid_ranking["baseline_grid"] = grid_ranking["grid"].where(
+        grid_ranking["grid"] > 0,
+        float("inf"),
     )
 
     grid_ranking = grid_ranking.sort_values(
@@ -93,9 +81,7 @@ def evaluate_race(race_df):
         ascending=[True, True],
     )
 
-    grid_podium = (
-        grid_ranking.head(3)["driver_id"].tolist()
-    )
+    grid_podium = grid_ranking.head(3)["driver_id"].tolist()
 
     return [
         {
@@ -119,6 +105,7 @@ def evaluate_race(race_df):
 # SUMMARY METRICS
 # --------------------------------------------------
 
+
 def summarize_results(results_df, group_columns):
 
     return (
@@ -140,6 +127,7 @@ def summarize_results(results_df, group_columns):
 # WALK-FORWARD EVALUATION
 # --------------------------------------------------
 
+
 def main():
 
     df = pd.read_csv(DATA_PATH)
@@ -152,14 +140,9 @@ def main():
     print("=" * 80)
 
     for test_season in TEST_SEASONS:
+        train = df[df["season"] < test_season].copy()
 
-        train = df[
-            df["season"] < test_season
-        ].copy()
-
-        test = df[
-            df["season"] == test_season
-        ].copy()
+        test = df[df["season"] == test_season].copy()
 
         if train.empty or test.empty:
             print(f"Skipping season {test_season}")
@@ -172,15 +155,9 @@ def main():
             train[TARGET],
         )
 
-        test["top_3_probability"] = (
-            model.predict_proba(
-                test[SELECTED_FEATURES]
-            )[:, 1]
-        )
+        test["top_3_probability"] = model.predict_proba(test[SELECTED_FEATURES])[:, 1]
 
-        race_groups = test.groupby(
-            ["season", "round"]
-        )
+        race_groups = test.groupby(["season", "round"])
 
         print(f"\nTEST SEASON: {test_season}")
         print(f"Training records: {len(train)}")
@@ -188,41 +165,38 @@ def main():
         print(f"Total races: {race_groups.ngroups}")
 
         for (season, round_number), race_df in race_groups:
-
             race_name = race_df["race_name"].iloc[0]
 
             try:
                 race_results = evaluate_race(race_df)
 
             except ValueError as error:
-
-                skipped_races.append({
-                    "season": season,
-                    "round": round_number,
-                    "race_name": race_name,
-                    "reason": str(error),
-                })
-
-                print(
-                    f"Skipped {race_name}: {error}"
+                skipped_races.append(
+                    {
+                        "season": season,
+                        "round": round_number,
+                        "race_name": race_name,
+                        "reason": str(error),
+                    }
                 )
+
+                print(f"Skipped {race_name}: {error}")
 
                 continue
 
             for result in race_results:
-
-                results.append({
-                    "season": season,
-                    "round": round_number,
-                    "race_name": race_name,
-                    "participants": len(race_df),
-                    **result,
-                })
+                results.append(
+                    {
+                        "season": season,
+                        "round": round_number,
+                        "race_name": race_name,
+                        "participants": len(race_df),
+                        **result,
+                    }
+                )
 
     if not results:
-        raise RuntimeError(
-            "No valid race evaluation results."
-        )
+        raise RuntimeError("No valid race evaluation results.")
 
     results_df = pd.DataFrame(results)
 
@@ -258,16 +232,19 @@ def main():
     )
 
     difference = (
-        paired_results["Random Forest - 6 features"]
-        - paired_results["Grid Baseline"]
+        paired_results["Random Forest - 6 features"] - paired_results["Grid Baseline"]
     )
 
-    comparison = pd.DataFrame([{
-        "model_wins": int((difference > 0).sum()),
-        "baseline_wins": int((difference < 0).sum()),
-        "ties": int((difference == 0).sum()),
-        "average_hit_improvement": difference.mean(),
-    }])
+    comparison = pd.DataFrame(
+        [
+            {
+                "model_wins": int((difference > 0).sum()),
+                "baseline_wins": int((difference < 0).sum()),
+                "ties": int((difference == 0).sum()),
+                "average_hit_improvement": difference.mean(),
+            }
+        ]
+    )
 
     # --------------------------------------------------
     # SAVE REPORTS
@@ -311,9 +288,7 @@ def main():
         index=False,
     )
 
-    report_path = (
-        REPORT_DIR / "race_level_evaluation.txt"
-    )
+    report_path = REPORT_DIR / "race_level_evaluation.txt"
 
     sections = {
         "RESULTS BY SEASON": seasonal_summary,
@@ -327,15 +302,11 @@ def main():
         "w",
         encoding="utf-8",
     ) as file:
-
-        file.write(
-            "RACE-LEVEL WALK-FORWARD EVALUATION\n"
-        )
+        file.write("RACE-LEVEL WALK-FORWARD EVALUATION\n")
 
         file.write("=" * 80 + "\n")
 
         for title, table in sections.items():
-
             formatted = table.to_string(
                 index=(title == "PODIUM HIT DISTRIBUTION"),
                 float_format=lambda x: f"{x:.4f}",
@@ -349,9 +320,7 @@ def main():
             file.write(f"\n\n{title}\n\n")
             file.write(formatted)
 
-        file.write(
-            f"\n\nSkipped races: {len(skipped_races)}\n"
-        )
+        file.write(f"\n\nSkipped races: {len(skipped_races)}\n")
 
     print(f"\nSkipped races: {len(skipped_races)}")
     print(f"Report saved: {report_path}")

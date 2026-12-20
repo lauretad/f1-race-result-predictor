@@ -1,27 +1,22 @@
-
-import pandas as pd
-import numpy as np
-import joblib
-
 from pathlib import Path
 
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
+import joblib
+import pandas as pd
 from sklearn.dummy import DummyClassifier
-
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
     average_precision_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
-
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
 # --------------------------------------------------
 # 1. PATHS
@@ -60,7 +55,7 @@ FEATURES = [
     "driver_last_3_avg",
     "driver_last_3_points_avg",
     "driver_previous_points",
-    "constructor_avg_finish"
+    "constructor_avg_finish",
 ]
 
 TARGET = "top_3"
@@ -99,10 +94,7 @@ baseline.fit(X_train, y_train)
 
 baseline_predictions = baseline.predict(X_test)
 
-baseline_accuracy = accuracy_score(
-    y_test,
-    baseline_predictions
-)
+baseline_accuracy = accuracy_score(y_test, baseline_predictions)
 
 print("\n2. BASELINE MODEL")
 print("Baseline Accuracy:", round(baseline_accuracy, 4))
@@ -112,24 +104,16 @@ print("Baseline Accuracy:", round(baseline_accuracy, 4))
 # 6. LOGISTIC REGRESSION PIPELINE
 # --------------------------------------------------
 
-model = Pipeline([
-    (
-        "imputer",
-        SimpleImputer(strategy="median")
-    ),
-    (
-        "scaler",
-        StandardScaler()
-    ),
-    (
-        "classifier",
-        LogisticRegression(
-            max_iter=2000,
-            class_weight="balanced",
-            random_state=42
-        )
-    )
-])
+model = Pipeline(
+    [
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler()),
+        (
+            "classifier",
+            LogisticRegression(max_iter=2000, class_weight="balanced", random_state=42),
+        ),
+    ]
+)
 
 
 # --------------------------------------------------
@@ -149,33 +133,15 @@ probabilities = model.predict_proba(X_test)[:, 1]
 
 accuracy = accuracy_score(y_test, predictions)
 
-precision = precision_score(
-    y_test,
-    predictions,
-    zero_division=0
-)
+precision = precision_score(y_test, predictions, zero_division=0)
 
-recall = recall_score(
-    y_test,
-    predictions,
-    zero_division=0
-)
+recall = recall_score(y_test, predictions, zero_division=0)
 
-f1 = f1_score(
-    y_test,
-    predictions,
-    zero_division=0
-)
+f1 = f1_score(y_test, predictions, zero_division=0)
 
-roc_auc = roc_auc_score(
-    y_test,
-    probabilities
-)
+roc_auc = roc_auc_score(y_test, probabilities)
 
-pr_auc = average_precision_score(
-    y_test,
-    probabilities
-)
+pr_auc = average_precision_score(y_test, probabilities)
 
 
 # --------------------------------------------------
@@ -193,11 +159,7 @@ print("PR-AUC:", round(pr_auc, 4))
 
 print("\n4. CLASSIFICATION REPORT")
 
-report = classification_report(
-    y_test,
-    predictions,
-    zero_division=0
-)
+report = classification_report(y_test, predictions, zero_division=0)
 
 print(report)
 
@@ -223,7 +185,6 @@ print(MODEL_PATH)
 # --------------------------------------------------
 
 with open(REPORT_PATH, "w", encoding="utf-8") as file:
-
     file.write("F1 RACE RESULT PREDICTION\n")
     file.write("LOGISTIC REGRESSION EVALUATION\n\n")
 

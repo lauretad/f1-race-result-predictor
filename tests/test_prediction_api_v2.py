@@ -1,20 +1,17 @@
-
-from copy import deepcopy
 import json
+from copy import deepcopy
 
 import pytest
 from fastapi.testclient import TestClient
-
 from src.prediction_api import app
-
 from tests.test_inference_features_v2_manual import (
     PARTICIPANTS,
 )
 
-
 # ==================================================
 # FIXTURES
 # ==================================================
+
 
 @pytest.fixture(scope="module")
 def client():
@@ -27,17 +24,11 @@ def client():
 def valid_payload():
 
     return {
-
         "season": 2027,
-
         "round_number": 1,
-
         "circuit_id": "albert_park",
-
         "hypothetical": True,
-
         "full_field_confirmed": False,
-
         "participants": deepcopy(PARTICIPANTS),
     }
 
@@ -45,6 +36,7 @@ def valid_payload():
 # ==================================================
 # 1. HEALTH AND METADATA
 # ==================================================
+
 
 def test_health_v2(client):
 
@@ -92,6 +84,7 @@ def test_data_info_v2(client):
 # 2. REFERENCE DATA ENDPOINTS
 # ==================================================
 
+
 def test_drivers_v2(client):
 
     response = client.get("/v2/drivers")
@@ -103,10 +96,7 @@ def test_drivers_v2(client):
     assert data["total"] == 46
     assert len(data["drivers"]) == 46
 
-    driver_ids = [
-        driver["driver_id"]
-        for driver in data["drivers"]
-    ]
+    driver_ids = [driver["driver_id"] for driver in data["drivers"]]
 
     assert len(driver_ids) == len(set(driver_ids))
     assert "max_verstappen" in driver_ids
@@ -123,8 +113,7 @@ def test_constructors_v2(client):
     assert data["total"] == 18
 
     constructor_ids = [
-        constructor["constructor_id"]
-        for constructor in data["constructors"]
+        constructor["constructor_id"] for constructor in data["constructors"]
     ]
 
     assert len(constructor_ids) == 18
@@ -142,10 +131,7 @@ def test_circuits_v2(client):
 
     assert data["total"] == 33
 
-    circuit_ids = [
-        circuit["circuit_id"]
-        for circuit in data["circuits"]
-    ]
+    circuit_ids = [circuit["circuit_id"] for circuit in data["circuits"]]
 
     assert len(circuit_ids) == 33
     assert len(set(circuit_ids)) == 33
@@ -155,6 +141,7 @@ def test_circuits_v2(client):
 # ==================================================
 # 3. PREDICTION TESTS
 # ==================================================
+
 
 def test_valid_race_prediction(client, valid_payload):
 
@@ -187,7 +174,6 @@ def test_expected_prediction_scores(
     assert response.status_code == 200
 
     expected = {
-
         "max_verstappen": 0.939874,
         "norris": 0.868637,
         "piastri": 0.827546,
@@ -199,11 +185,8 @@ def test_expected_prediction_scores(
     rankings = response.json()["driver_rankings"]
 
     for driver in rankings:
-
         assert driver["prediction_score"] == pytest.approx(
-
             expected[driver["driver_id"]],
-
             abs=1e-6,
             rel=0,
         )
@@ -223,19 +206,13 @@ def test_prediction_ranking_order(
 
     rankings = response.json()["driver_rankings"]
 
-    scores = [
-        driver["prediction_score"]
-        for driver in rankings
-    ]
+    scores = [driver["prediction_score"] for driver in rankings]
 
     assert scores == sorted(scores, reverse=True)
 
     assert all(0 <= score <= 1 for score in scores)
 
-    assert [
-        driver["prediction_rank"]
-        for driver in rankings
-    ] == list(range(1, 7))
+    assert [driver["prediction_rank"] for driver in rankings] == list(range(1, 7))
 
 
 def test_exactly_three_podium_candidates(
@@ -254,17 +231,9 @@ def test_exactly_three_podium_candidates(
 
     assert len(data["podium_candidates"]) == 3
 
-    assert data["podium_candidates"] == (
-        data["driver_rankings"][:3]
-    )
+    assert data["podium_candidates"] == (data["driver_rankings"][:3])
 
-    assert sum(
-
-        driver["podium_candidate"]
-
-        for driver in data["driver_rankings"]
-
-    ) == 3
+    assert sum(driver["podium_candidate"] for driver in data["driver_rankings"]) == 3
 
 
 def test_prediction_reproducibility(
@@ -315,14 +284,13 @@ def test_participant_order_invariance(
 # 4. INPUT VALIDATION
 # ==================================================
 
+
 def test_insufficient_participants(
     client,
     valid_payload,
 ):
 
-    valid_payload["participants"] = (
-        valid_payload["participants"][:2]
-    )
+    valid_payload["participants"] = valid_payload["participants"][:2]
 
     response = client.post(
         "/v2/predict-race",
@@ -338,14 +306,12 @@ def test_too_many_participants(
 ):
 
     valid_payload["participants"] = [
-
         {
             "driver_id": f"driver_{i}",
             "constructor_id": "red_bull",
             "grid": 0,
             "best_qualifying_time": 90.0,
         }
-
         for i in range(31)
     ]
 
@@ -367,9 +333,7 @@ def test_invalid_grid(
     invalid_grid,
 ):
 
-    valid_payload["participants"][0]["grid"] = (
-        invalid_grid
-    )
+    valid_payload["participants"][0]["grid"] = invalid_grid
 
     response = client.post(
         "/v2/predict-race",
@@ -384,9 +348,7 @@ def test_invalid_qualifying_time(
     valid_payload,
 ):
 
-    valid_payload["participants"][0][
-        "best_qualifying_time"
-    ] = -10
+    valid_payload["participants"][0]["best_qualifying_time"] = -10
 
     response = client.post(
         "/v2/predict-race",
@@ -415,14 +377,15 @@ def test_missing_required_field(
 # 5. BUSINESS RULES
 # ==================================================
 
+
 def test_duplicate_drivers(
     client,
     valid_payload,
 ):
 
-    valid_payload["participants"][1]["driver_id"] = (
-        valid_payload["participants"][0]["driver_id"]
-    )
+    valid_payload["participants"][1]["driver_id"] = valid_payload["participants"][0][
+        "driver_id"
+    ]
 
     response = client.post(
         "/v2/predict-race",
@@ -447,9 +410,7 @@ def test_duplicate_grid_positions(
 
     assert response.status_code == 400
 
-    assert "Duplicate grid positions" in (
-        response.json()["detail"]
-    )
+    assert "Duplicate grid positions" in (response.json()["detail"])
 
 
 def test_historical_race_rejected(
@@ -466,9 +427,7 @@ def test_historical_race_rejected(
 
     assert response.status_code == 400
 
-    assert "Historical race predictions" in (
-        response.json()["detail"]
-    )
+    assert "Historical race predictions" in (response.json()["detail"])
 
 
 def test_unconfirmed_race_field(
@@ -509,6 +468,7 @@ def test_confirmed_race_field(
 # 6. EDGE CASES
 # ==================================================
 
+
 def test_rookie_and_missing_data(
     client,
     valid_payload,
@@ -524,11 +484,8 @@ def test_rookie_and_missing_data(
     data = response.json()
 
     rookie = next(
-
         driver
-
         for driver in data["driver_rankings"]
-
         if driver["driver_id"] == "test_rookie"
     )
 
@@ -537,12 +494,7 @@ def test_rookie_and_missing_data(
 
     assert 0 <= rookie["prediction_score"] <= 1
 
-    assert any(
-
-        "no historical driver data" in warning
-
-        for warning in data["warnings"]
-    )
+    assert any("no historical driver data" in warning for warning in data["warnings"])
 
 
 def test_multiple_pit_lane_starts(
@@ -561,13 +513,7 @@ def test_multiple_pit_lane_starts(
 
     rankings = response.json()["driver_rankings"]
 
-    assert sum(
-
-        driver["grid"] == 0
-
-        for driver in rankings
-
-    ) == 2
+    assert sum(driver["grid"] == 0 for driver in rankings) == 2
 
 
 def test_all_qualifying_times_missing(
@@ -576,7 +522,6 @@ def test_all_qualifying_times_missing(
 ):
 
     for participant in valid_payload["participants"]:
-
         participant["best_qualifying_time"] = None
 
     response = client.post(
@@ -590,18 +535,10 @@ def test_all_qualifying_times_missing(
 
     assert len(data["podium_candidates"]) == 3
 
-    assert all(
-
-        driver["qualifying_rank"] is None
-
-        for driver in data["driver_rankings"]
-    )
+    assert all(driver["qualifying_rank"] is None for driver in data["driver_rankings"])
 
     assert any(
-
-        "No qualifying times are available" in warning
-
-        for warning in data["warnings"]
+        "No qualifying times are available" in warning for warning in data["warnings"]
     )
 
 
@@ -620,9 +557,7 @@ def test_incomplete_history_warning(
     assert response.status_code == 200
 
     assert any(
-
         "Historical data may be incomplete" in warning
-
         for warning in response.json()["warnings"]
     )
 
@@ -640,11 +575,8 @@ def test_json_serialization(
     assert response.status_code == 200
 
     serialized = json.dumps(
-
         response.json(),
-
         allow_nan=False,
     )
 
     assert serialized
-
