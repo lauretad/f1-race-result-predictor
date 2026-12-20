@@ -4,11 +4,8 @@ import math
 
 import pandas as pd
 import pytest
-from scripts.generate_ci_dataset import (
-    PRODUCTION_DATA,
-    generate_dataset,
-    save_dataset,
-)
+from scripts import generate_ci_dataset as generator
+from scripts.generate_ci_dataset import generate_dataset, save_dataset
 from src.historical_stats_v2 import HistoricalStatsEngine
 
 EXPECTED_COLUMNS = [
@@ -152,12 +149,25 @@ def test_csv_round_trip(tmp_path):
     )
 
 
-def test_production_dataset_protection():
+def test_production_dataset_protection(tmp_path, monkeypatch):
+    protected_path = tmp_path / "protected_dataset.csv"
+
+    original_content = b"Protected dataset content"
+    protected_path.write_bytes(original_content)
+
+    monkeypatch.setattr(
+        generator,
+        "PRODUCTION_DATA",
+        protected_path,
+    )
+
     with pytest.raises(
         ValueError,
         match="Refusing to overwrite",
     ):
-        save_dataset(PRODUCTION_DATA)
+        save_dataset(protected_path)
+
+    assert protected_path.read_bytes() == original_content
 
 
 def test_historical_engine_metadata(historical_engine):

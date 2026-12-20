@@ -26,3 +26,9 @@ quote-style = "double"
 indent-style = "space"
 line-ending = "lf"
 skip-magic-trailing-comma = false
+
+[tool.pytest.ini_options]
+markers = [
+    "real_dataset: tests requiring the original historical F1 dataset",
+]
+addopts = "--strict-markers"

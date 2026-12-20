@@ -92,6 +92,7 @@ def test_modified_artifact(tmp_path, monkeypatch):
         )
 
 
+@pytest.mark.real_dataset
 def test_dataset_checksum():
     manifest = validator.load_manifest()
     dataset = manifest["dataset"]
@@ -102,12 +103,14 @@ def test_dataset_checksum():
     )
 
 
+@pytest.mark.real_dataset
 def test_dataset_structure():
     manifest = validator.load_manifest()
 
     validator.validate_dataset(manifest["dataset"])
 
 
+@pytest.mark.real_dataset
 def test_invalid_dataset_metadata():
     manifest = validator.load_manifest()
 
